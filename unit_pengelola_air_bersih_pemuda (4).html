@@ -1,0 +1,3914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Pengelola Air Bersih Pemuda</title>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-hover: #075985;
+      --primary-bg: #e0f2fe;
+      --success: #047857;
+      --success-bg: #d1fae5;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 6px 18px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 56px;
+      }
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* HEADER PROFESIONAL & ADAPTIF PC / PONSEL */
+    header {
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.35;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mode-badge {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #fcd34d;
+      white-space: nowrap;
+    }
+
+    body.is-admin .mode-badge {
+      display: inline-block;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .icon-btn.active-admin {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border-color: #f59e0b;
+    }
+
+    @media (max-width: 480px) {
+      .header-inner {
+        padding: 10px 14px;
+        align-items: flex-start;
+      }
+
+      .brand {
+        align-items: flex-start;
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+        margin-top: 2px;
+      }
+
+      .brand-text h1 {
+        font-size: 14.5px;
+      }
+
+      .brand-text p {
+        font-size: 11.5px;
+      }
+
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    /* LAYOUT UTAMA */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 14px;
+      }
+    }
+
+    /* RINGKASAN STATISTIK PROFESIONAL */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .stat-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--card-accent, var(--primary));
+      opacity: 0.85;
+    }
+
+    @media (min-width: 768px) {
+      .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--border);
+      }
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-mini-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-value {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      font-weight: 500;
+    }
+
+    /* BANNER INFORMASI UMUM */
+    .info-banner {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 14px;
+    }
+
+    .tariff-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+    }
+
+    .tariff-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 9px;
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+
+    .tariff-chip span {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .formula-text {
+      font-size: 12.5px;
+      background-color: var(--primary-bg);
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .info-note {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      line-height: 1.55;
+    }
+
+    /* NAVIGASI ADAPTIF: TOP BAR PROFESIONAL DI PC, BOTTOM BAR DI PONSEL */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      height: 64px;
+    }
+
+    .nav-item {
+      flex: 1;
+      max-width: 140px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-item:active {
+      transform: scale(0.95);
+    }
+
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 2;
+      transition: transform 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .nav-item span {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .nav-item.active svg {
+      stroke-width: 2.4;
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 999px 999px;
+      background-color: var(--primary);
+    }
+
+    @media (min-width: 768px) {
+      .bottom-nav {
+        position: sticky;
+        top: 73px;
+        bottom: auto;
+        z-index: 35;
+        background-color: var(--bg-surface);
+        border-top: none;
+        border-bottom: 1px solid var(--border-soft);
+        box-shadow: var(--shadow-sm);
+        padding-bottom: 0;
+      }
+
+      .bottom-nav-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 52px;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .nav-item {
+        flex: 0 0 auto;
+        max-width: none;
+        flex-direction: row;
+        gap: 8px;
+        padding: 0 18px;
+        font-size: 13.5px;
+        border-radius: 8px;
+        margin: 6px 0;
+      }
+
+      .nav-item:hover {
+        background-color: var(--bg-subtle);
+        color: var(--text-primary);
+      }
+
+      .nav-item svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .nav-item.active {
+        background-color: var(--primary-bg);
+        color: var(--primary);
+      }
+
+      .nav-item.active::before {
+        top: auto;
+        bottom: -6px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        height: 2.5px;
+        border-radius: 999px 999px 0 0;
+      }
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* TOOLBAR & INPUT */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 260px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.14);
+    }
+
+    input[readonly] {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .search-input {
+      flex: 1 1 190px;
+      max-width: 300px;
+    }
+
+    .filter-select {
+      flex: 0 1 165px;
+      min-width: 145px;
+    }
+
+    @media (max-width: 600px) {
+      .search-input,
+      .filter-select {
+        max-width: none;
+        flex: 1 1 100%;
+      }
+    }
+
+    /* TOMBOL */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background-color: #065f46;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background-color: #fecaca;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* TABEL & KARTU */
+    .card-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:hover td {
+      background-color: #f1f5f9;
+    }
+
+    .section-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-header-bar h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-header-bar p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE TABLE UNTUK PONSEL: PAS LAYAR TANPA GESER KANAN/KIRI, INFORMASI LENGKAP */
+    @media (max-width: 767px) {
+      .card-box.responsive-table-card {
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .responsive-table-card .table-wrap {
+        overflow-x: visible;
+      }
+
+      .responsive-table-card table,
+      .responsive-table-card tbody,
+      .responsive-table-card tr,
+      .responsive-table-card td {
+        display: block;
+        width: 100%;
+      }
+
+      .responsive-table-card thead {
+        display: none;
+      }
+
+      .responsive-table-card tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .responsive-table-card tr {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .responsive-table-card td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--border-soft);
+        text-align: right;
+        font-size: 13px;
+        word-break: break-word;
+      }
+
+      .responsive-table-card td:first-child {
+        padding-top: 2px;
+      }
+
+      .responsive-table-card td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+
+      .responsive-table-card td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 11.5px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        text-align: left;
+        flex-shrink: 0;
+        max-width: 42%;
+        padding-top: 2px;
+      }
+
+      .responsive-table-card td .cell-val {
+        flex: 1;
+        min-width: 0;
+        text-align: right;
+      }
+
+      .responsive-table-card td.empty-state {
+        display: block;
+        text-align: center;
+        padding: 28px 14px;
+        border-bottom: none;
+      }
+
+      .responsive-table-card td.empty-state::before {
+        display: none;
+      }
+
+      .responsive-table-card td.admin-only-cell {
+        display: none !important;
+      }
+
+      body.is-admin .responsive-table-card td.admin-only-cell {
+        display: flex !important;
+        align-items: center;
+      }
+
+      .responsive-table-card td.admin-only-cell .cell-val > div {
+        justify-content: flex-end;
+      }
+    }
+
+    /* BADGE KONTRAS TINGGI */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-success {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-warning {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-info {
+      background-color: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    /* KARTU CICILAN */
+    .loan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .loan-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .loan-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .loan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .loan-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .loan-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .loan-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      background-color: var(--bg-subtle);
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+    }
+
+    .loan-detail-item span {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .loan-detail-item strong {
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--success);
+      transition: width 0.25s ease;
+    }
+
+    /* PENGATURAN ADMIN & EDIT STRUK */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .settings-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .settings-card h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .settings-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background-color: var(--bg-subtle);
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      min-height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.16);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .admin-only {
+      display: none !important;
+    }
+
+    body.is-admin .admin-only {
+      display: inline-flex !important;
+    }
+
+    body.is-admin .admin-only-cell {
+      display: table-cell !important;
+    }
+
+    body.is-admin .admin-only-tab {
+      display: flex !important;
+    }
+
+    .admin-only-cell,
+    .admin-only-tab {
+      display: none;
+    }
+
+    .loader-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background-color: var(--primary);
+      width: 0%;
+      z-index: 999;
+      transition: width 0.2s ease;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translate(-50%, 90px);
+      background-color: var(--text-primary);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      z-index: 200;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .footer-info {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 26px;
+      padding: 0 8px;
+    }
+
+    .confirm-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    /* KHUSUS STRUK */
+    .struk-paper {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px dashed var(--border);
+      padding: 16px;
+      border-radius: 9px;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    .struk-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .struk-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .struk-actions .btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+      padding: 10px 12px;
+    }
+
+    .struk-actions .btn-full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 400px) {
+      .struk-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-bar" id="loaderBar"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="headerTitle">Unit Pengelola Air Bersih Pemuda</h1>
+          <p id="headerSubtitle">Transparansi Tagihan, Buku Kas & Operasional Unit</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="mode-badge" id="modeBadge">Admin</span>
+        <button class="icon-btn" onclick="loadData()" title="Segarkan Data" aria-label="Segarkan Data">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="lockBtn" onclick="handleLockClick()" title="Akses Pengelola" aria-label="Akses Pengelola">
+          <svg id="lockIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PANEL 0: BERANDA (RINGKASAN STATISTIK & INFORMASI UMUM) -->
+    <section class="panel active" id="panel-beranda">
+      <div class="section-header-bar">
+        <div>
+          <h2>Ringkasan & Informasi Unit</h2>
+          <p>Ikhtisar saldo kas, tagihan pelanggan, volume pemakaian air, dan tanggungan unit</p>
+        </div>
+      </div>
+
+      <div class="summary-grid" aria-label="Ringkasan Data">
+        <div class="stat-card" style="--card-accent: #0284c7;">
+          <div class="stat-label">
+            <span class="stat-title-wrap">
+              <span class="stat-mini-icon" style="background: var(--primary-bg); color: var(--primary-dark);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span>Saldo Kas Unit</span>
+            </span>
+            <span class="badge badge-info">Aktif</span>
+          </div>
+          <div class="stat-value num" id="statSaldoKas" style="color: var(--primary-dark);">Rp 0</div>
+          <div class="stat-sub num" id="statKasFlow">Masuk: Rp 0 • Keluar: Rp 0</div>
+        </div>
+
+        <div class="stat-card" style="--card-accent: #047857;">
+          <div class="stat-label">
+            <span class="stat-title-wrap">
+              <span class="stat-mini-icon" style="background: var(--success-bg); color: var(--success);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+              <span>Tagihan Pelanggan</span>
+            </span>
+            <span class="badge badge-success" id="statLunasCount">0 Lunas</span>
+          </div>
+          <div class="stat-value num" id="statTotalTagihan">Rp 0</div>
+          <div class="stat-sub num" id="statBelumBayar">Belum Lunas: Rp 0 (0 Pelanggan)</div>
+        </div>
+
+        <div class="stat-card" style="--card-accent: #0ea5e9;">
+          <div class="stat-label">
+            <span class="stat-title-wrap">
+              <span class="stat-mini-icon" style="background: #e0f2fe; color: #0284c7;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </span>
+              <span>Total Pemakaian Air</span>
+            </span>
+            <span class="badge badge-info">Volume</span>
+          </div>
+          <div class="stat-value num" id="statTotalKubik">0 m³</div>
+          <div class="stat-sub num" id="statTotalPelanggan">Dari 0 data tagihan</div>
+        </div>
+
+        <div class="stat-card" style="--card-accent: #d97706;">
+          <div class="stat-label">
+            <span class="stat-title-wrap">
+              <span class="stat-mini-icon" style="background: var(--warning-bg); color: var(--warning);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <span>Sisa Tanggungan Unit</span>
+            </span>
+            <span class="badge badge-warning">Cicilan</span>
+          </div>
+          <div class="stat-value num" id="statSisaHutang" style="color: var(--warning);">Rp 0</div>
+          <div class="stat-sub num" id="statDetailHutang">Total Kewajiban: Rp 0</div>
+        </div>
+      </div>
+
+      <!-- INFORMASI UMUM -->
+      <div class="info-banner" id="publicInfoBanner" aria-label="Informasi Tarif dan Ketentuan Umum">
+        <div class="info-banner-top">
+          <div class="tariff-items">
+            <span class="badge badge-info">Informasi Umum</span>
+            <div class="tariff-chip">
+              <span>Harga per m³ Air:</span>
+              <strong class="num" id="infoHargaKubik">Rp 3.000 / m³</strong>
+            </div>
+            <div class="tariff-chip">
+              <span>Beban per Bulan:</span>
+              <strong class="num" id="infoBebanBulanan">Rp 5.000 / bln</strong>
+            </div>
+          </div>
+          <div class="formula-text">
+            Rumus: <strong>(Meter Akhir − Meter Awal) × Harga/m³ + Beban/Bulan</strong>
+          </div>
+        </div>
+        <div class="info-note" id="infoCatatanUmum">
+          Pembayaran tagihan air bersih dilayani setiap hari melalui pengurus unit.
+        </div>
+      </div>
+
+      <!-- PINTASAN KHUSUS MODE ADMIN -->
+      <div class="card-box admin-only" style="width: 100%; padding: 14px 16px; margin-bottom: 14px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <strong style="font-size: 14px; color: var(--text-primary);">Menu Pengelolaan Admin</strong>
+          <div style="font-size: 12.5px; color: var(--text-secondary);">Kelola master data pelanggan, format cetak struk, koneksi API, dan pengaturan umum</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('master', null)">Data Pelanggan</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openEditStrukPanel()">Edit Struk</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('pengaturan', null)">Edit Info & Koneksi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 1: TAGIHAN AIR -->
+    <section class="panel" id="panel-tagihan">
+      <div class="section-header-bar">
+        <div>
+          <h2>Data & Tagihan Pelanggan</h2>
+          <p>Rincian pemakaian meteran air, tarif, serta status pembayaran pelanggan</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search-group">
+          <input type="text" id="searchPelanggan" class="search-input" placeholder="Cari nama, no. reg, periode, atau tgl bayar..." oninput="renderPelanggan()">
+          <select id="filterStatusPelanggan" class="filter-select" onchange="renderPelanggan()">
+            <option value="ALL">Semua Status</option>
+            <option value="Belum Lunas">Belum Lunas</option>
+            <option value="Lunas">Lunas</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-outline admin-only" onclick="switchTab('master', null)">
+            Data Pelanggan
+          </button>
+          <button class="btn btn-outline admin-only" onclick="openEditStrukModal()">
+            Edit Struk
+          </button>
+          <button class="btn btn-outline admin-only" onclick="openBulkPrintModal()">
+            Print Semua Struk (1 Lembar/Plg)
+          </button>
+          <button class="btn btn-primary admin-only" onclick="openPelangganModal()">
+            + Input Tagihan Baru
+          </button>
+        </div>
+      </div>
+
+      <div class="card-box responsive-table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pelanggan & No. Reg</th>
+                <th>Periode</th>
+                <th>Meteran (m³)</th>
+      <!-- PINTASAN KHUSUS MODE ADMIN -->
+      <div class="card-box admin-only" style="width: 100%; padding: 14px 16px; margin-bottom: 14px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <strong style="font-size: 14px; color: var(--text-primary);">Menu Pengelolaan Admin</strong>
+          <div style="font-size: 12.5px; color: var(--text-secondary);">Kelola master data pelanggan, format cetak struk, koneksi API, dan pengaturan umum</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('master', null)">Data Pelanggan</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openEditStrukModal()">Edit Struk</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('pengaturan', null)">Edit Info & Koneksi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 1: TAGIHAN AIR -->
+    <section class="panel" id="panel-tagihan">
+      <div class="section-header-bar">
+        <div>
+          <h2>Data & Tagihan Pelanggan</h2>
+          <p>Rincian pemakaian meteran air, tarif, serta status pembayaran pelanggan</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search-group">
+          <input type="text" id="searchPelanggan" class="search-input" placeholder="Cari nama, no. reg, periode, atau tgl bayar..." oninput="renderPelanggan()">
+          <select id="filterStatusPelanggan" class="filter-select" onchange="renderPelanggan()">
+            <option value="ALL">Semua Status</option>
+            <option value="Belum Lunas">Belum Lunas</option>
+            <option value="Lunas">Lunas</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-outline admin-only" onclick="switchTab('master', null)">
+            Data Pelanggan
+          </button>
+          <button class="btn btn-outline admin-only" onclick="openEditStrukModal()">
+            Edit Struk
+          </button>
+          <button class="btn btn-outline admin-only" onclick="openBulkPrintModal()">
+            Print Semua Struk (1 Lembar/Plg)
+          </button>
+          <button class="btn btn-primary admin-only" onclick="openPelangganModal()">
+            + Input Tagihan Baru
+          </button>
+        </div>
+      </div>
+
+      <div class="card-box responsive-table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pelanggan & No. Reg</th>
+                <th>Periode</th>
+                <th>Meteran (m³)</th>
+                <th>Harga/m³ & Beban/Bln</th>
+                <th>Total Tagihan</th>
+                <th>Status & Tanggal Pembayaran</th>
+                <th class="admin-only-cell">Aksi (Admin)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPelanggan">
+              <tr><td colspan="7" class="empty-state">Memuat data dari Google Sheets...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: MASTER DATA PELANGGAN (KHUSUS ADMIN) -->
+    <section class="panel" id="panel-master">
+      <div class="toolbar">
+        <div class="search-group">
+          <input type="text" id="searchMaster" class="search-input" placeholder="Cari nama atau nomor registrasi..." oninput="renderMasterPelanggan()">
+          <select id="filterStatusMaster" class="filter-select" onchange="renderMasterPelanggan()">
+            <option value="ALL">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="switchTab('tagihan', null)">← Kembali ke Tagihan</button>
+          <button class="btn btn-primary admin-only" onclick="openMasterModal()">
+            + Tambah Data Pelanggan
+          </button>
+        </div>
+      </div>
+
+      <div class="card-box responsive-table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Pelanggan</th>
+                <th>Nomor Registrasi</th>
+                <th>Meter Terakhir (m³)</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyMaster">
+              <tr><td colspan="5" class="empty-state">Memuat daftar pelanggan...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: BUKU KAS -->
+    <section class="panel" id="panel-kas">
+      <div class="section-header-bar">
+        <div>
+          <h2>Buku Kas Operasional</h2>
+          <p>Catatan transparan pemasukan dan pengeluaran operasional unit pengelola air</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search-group">
+          <input type="text" id="searchKas" class="search-input" placeholder="Cari keterangan atau kategori..." oninput="renderKas()">
+          <select id="filterJenisKas" class="filter-select" onchange="renderKas()">
+            <option value="ALL">Semua Transaksi</option>
+            <option value="Pemasukan">Pemasukan (+)</option>
+            <option value="Pengeluaran">Pengeluaran (-)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary admin-only" onclick="openKasModal()">
+          + Catat Transaksi Kas
+        </button>
+      </div>
+
+      <div class="card-box responsive-table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jenis</th>
+                <th>Kategori</th>
+                <th>Keterangan Transaksi</th>
+                <th>Nominal</th>
+                <th>Saldo Berjalan</th>
+                <th class="admin-only-cell">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyKas">
+              <tr><td colspan="7" class="empty-state">Memuat buku kas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: CICILAN & TANGGUNGAN UNIT -->
+    <section class="panel" id="panel-cicilan">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size: 16px; font-weight: 800; color: var(--text-primary);">Peminjaman & Cicilan Dana Operasional Unit</h2>
+          <p style="font-size: 13px; color: var(--text-secondary);">Pencairan pinjaman masuk ke Buku Kas sebagai Pemasukan dan pembayaran cicilan tercatat sebagai Pengeluaran.</p>
+        </div>
+        <button class="btn btn-primary admin-only" onclick="openPinjamanModal()">
+          + Pencairan Pinjaman Baru
+        </button>
+      </div>
+
+      <div class="loan-grid" id="loanCardsContainer">
+        <div class="empty-state">Memuat data tanggungan unit...</div>
+      </div>
+
+      <h3 style="font-size: 15px; font-weight: 800; color: var(--text-primary); margin: 18px 0 10px;">Riwayat Pembayaran Cicilan Unit</h3>
+      <div class="card-box responsive-table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal Bayar</th>
+                <th>Sumber Pinjaman</th>
+                <th>Angsuran Ke</th>
+                <th>Nominal Dibayar</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAngsuran">
+              <tr><td colspan="5" class="empty-state">Belum ada riwayat pembayaran cicilan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: EDIT INFORMASI UMUM & GANTI SANDI ADMIN -->
+    <section class="panel" id="panel-pengaturan">
+      <div class="toolbar">
+        <h2 style="font-size: 16px; font-weight: 800; color: var(--text-primary);">Pengaturan Informasi Umum, Koneksi & Admin</h2>
+        <div class="toolbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="openEditStrukModal()">Edit Format Struk</button>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('beranda', null)">← Kembali ke Beranda</button>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3>Edit Informasi Umum</h3>
+          <p>Atur judul, subjudul, harga per m³ air, beban per bulan, dan catatan umum yang tampil di Mode Umum.</p>
+          <form onsubmit="submitPublicInfo(event)">
+            <div class="form-group">
+              <label for="setAppTitle">Judul Utama *</label>
+              <input type="text" id="setAppTitle" required>
+            </div>
+            <div class="form-group">
+              <label for="setAppSubtitle">Subjudul Aplikasi *</label>
+              <input type="text" id="setAppSubtitle" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="setTarifM3">Harga per m³ Air (Rp) *</label>
+                <input type="number" id="setTarifM3" required min="0">
+              </div>
+              <div class="form-group">
+                <label for="setBebanBulan">Beban per Bulan (Rp) *</label>
+                <input type="number" id="setBebanBulan" required min="0">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="setCatatanUmum">Informasi / Pengumuman Mode Umum</label>
+              <textarea id="setCatatanUmum" placeholder="Tulis informasi jadwal pembayaran, aturan pemakaian, atau pengumuman unit..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Informasi Umum</button>
+          </form>
+        </div>
+
+        <div class="settings-card">
+          <h3>Koneksi Google Apps Script (Netlify)</h3>
+          <p>Tempel URL Web App Google Apps Script (berakhiran <code>/exec</code>) agar aplikasi di Netlify terhubung langsung dengan Google Sheets.</p>
+          <form onsubmit="submitGasApiUrl(event)">
+            <div class="form-group">
+              <label for="setGasApiUrl">URL Web App Google Apps Script *</label>
+              <input type="text" id="setGasApiUrl" required placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">Simpan & Hubungkan</button>
+              <button type="button" class="btn btn-outline" onclick="testGasConnection()">Uji Koneksi</button>
+            </div>
+          </form>
+
+          <hr style="border:none; border-top:1px solid var(--border-soft); margin:18px 0;">
+
+          <h3>Ganti Sandi Mode Admin</h3>
+          <p>Sandi baru langsung berlaku untuk akses masuk ke Mode Admin berikutnya.</p>
+          <form onsubmit="submitChangePassword(event)">
+            <div class="form-group">
+              <label for="oldPassInput">Sandi Saat Ini *</label>
+              <input type="password" id="oldPassInput" required autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="newPassInput">Sandi Baru (minimal 4 karakter) *</label>
+              <input type="password" id="newPassInput" required minlength="4" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="confirmPassInput">Konfirmasi Sandi Baru *</label>
+              <input type="password" id="confirmPassInput" required minlength="4" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-success">Perbarui Sandi Admin</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-info">
+      Data tersinkronisasi dengan Google Sheets • Terakhir diperbarui: <span id="lastSyncText">-</span>
+    </footer>
+  </main>
+
+  <!-- 4 BOTTOM NAVIGATION BAR GAYA INSTAGRAM -->
+  <nav class="bottom-nav" aria-label="Menu Utama">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-tab="beranda" onclick="switchTab('beranda', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Beranda</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="tagihan" onclick="switchTab('tagihan', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>Tagihan</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="kas" onclick="switchTab('kas', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span>Buku Kas</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="cicilan" onclick="switchTab('cicilan', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Cicilan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL LOGIN -->
+  <div class="modal-backdrop" id="modalLogin">
+    <div class="modal" style="max-width: 360px;">
+      <div class="modal-header">
+        <h3>Otorisasi Pengelola</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalLogin')" aria-label="Tutup">✕</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label for="adminPasswordInput">Sandi Akses</label>
+          <input type="password" id="adminPasswordInput" required autocomplete="off">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalLogin')">Batal</button>
+          <button type="submit" class="btn btn-primary">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL MASTER DATA PELANGGAN -->
+  <div class="modal-backdrop" id="modalMaster">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="modalMasterTitle">Tambah Data Pelanggan</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalMaster')" aria-label="Tutup">✕</button>
+      </div>
+      <form onsubmit="submitMasterPelanggan(event)">
+        <input type="hidden" id="mstId">
+        <div class="form-group">
+          <label for="mstNama">Nama Pelanggan *</label>
+          <input type="text" id="mstNama" required placeholder="Contoh: Bpk. Ahmad">
+        </div>
+        <div class="form-group">
+          <label for="mstNoReg">Nomor Registrasi *</label>
+          <input type="text" id="mstNoReg" required placeholder="Contoh: REG-001">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mstMeter">Meter Terakhir (m³) *</label>
+            <input type="number" id="mstMeter" required min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label for="mstStatus">Status *</label>
+            <select id="mstStatus" required>
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalMaster')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Pelanggan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL INPUT / EDIT TAGIHAN PELANGGAN -->
+  <div class="modal-backdrop" id="modalPelanggan">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalPelangganTitle">Input Tagihan Air</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalPelanggan')" aria-label="Tutup">✕</button>
+      </div>
+      <form onsubmit="submitPelanggan(event)">
+        <input type="hidden" id="plgId">
+        <input type="hidden" id="plgMasterId">
+
+        <div class="form-group" id="plgSelectGroup">
+          <label for="plgSelectMaster">Pilih Pelanggan *</label>
+          <select id="plgSelectMaster" onchange="onSelectMasterForTagihan()">
+            <option value="">-- Pilih Nama Pelanggan --</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Pelanggan *</label>
+            <input type="text" id="plgNama" required placeholder="Nama Pelanggan">
+          </div>
+          <div class="form-group">
+            <label>Nomor Registrasi *</label>
+            <input type="text" id="plgAlamat" required placeholder="Nomor Registrasi">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Periode Tagihan *</label>
+          <input type="text" id="plgPeriode" required placeholder="Contoh: Desember 2026">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Meter Awal (m³) *</label>
+            <input type="number" id="plgMeterAwal" required min="0" value="0" oninput="hitungPreviewTagihan()">
+          </div>
+          <div class="form-group">
+            <label>Meter Akhir (m³) *</label>
+            <input type="number" id="plgMeterAkhir" required min="0" value="0" oninput="hitungPreviewTagihan()">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Harga per m³ Air (Rp) *</label>
+            <input type="number" id="plgTarif" required min="0" value="3000" oninput="hitungPreviewTagihan()">
+          </div>
+          <div class="form-group">
+            <label>Beban per Bulan (Rp) *</label>
+            <input type="number" id="plgBeban" required min="0" value="5000" oninput="hitungPreviewTagihan()">
+          </div>
+        </div>
+
+        <div style="background-color: var(--primary-bg); color: var(--text-primary); padding: 10px 12px; border-radius: 9px; margin-bottom: 12px; font-size: 13.5px;">
+          Pemakaian: <strong id="prevPemakaian">0 m³</strong> • Total Tagihan: <strong id="prevTotalTagihan" style="color: var(--primary);">Rp 0</strong>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Status Pembayaran *</label>
+            <select id="plgStatus" onchange="syncBayarDateInput()">
+              <option value="Belum Lunas">Belum Lunas</option>
+              <option value="Lunas">Lunas (Masuk Buku Kas)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tanggal Pembayaran</label>
+            <input type="date" id="plgTglBayar">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalPelanggan')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Tagihan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KAS -->
+  <div class="modal-backdrop" id="modalKas">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalKasTitle">Catat Transaksi Buku Kas</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalKas')" aria-label="Tutup">✕</button>
+      </div>
+      <form onsubmit="submitKas(event)">
+        <input type="hidden" id="kasId">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tanggal *</label>
+            <input type="date" id="kasTanggal" required>
+          </div>
+          <div class="form-group">
+            <label>Jenis Transaksi *</label>
+            <select id="kasJenis" required>
+              <option value="Pemasukan">Pemasukan (+)</option>
+              <option value="Pengeluaran">Pengeluaran (-)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Kategori *</label>
+          <input type="text" id="kasKategori" required placeholder="Contoh: Perawatan Pipa, Listrik Pompa">
+        </div>
+        <div class="form-group">
+          <label>Keterangan Lengkap *</label>
+          <input type="text" id="kasKeterangan" required placeholder="Contoh: Pembelian pipa PVC 2 inch">
+        </div>
+        <div class="form-group">
+          <label>Nominal (Rp) *</label>
+          <input type="number" id="kasNominal" required min="1" placeholder="Contoh: 150000">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalKas')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PINJAMAN -->
+  <div class="modal-backdrop" id="modalPinjaman">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Pencairan Pinjaman Operasional Unit</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalPinjaman')" aria-label="Tutup">✕</button>
+      </div>
+      <form onsubmit="submitPinjaman(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tanggal Pencairan *</label>
+            <input type="date" id="pjmTanggal" required>
+          </div>
+          <div class="form-group">
+            <label>Sumber Dana *</label>
+            <input type="text" id="pjmSumber" required placeholder="Contoh: Kas Karang Taruna / Bank">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Keperluan Operasional *</label>
+          <input type="text" id="pjmKeperluan" required placeholder="Contoh: Pembelian Mesin Pompa">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pokok Pinjaman Cair (Rp) *</label>
+            <input type="number" id="pjmPokok" required min="1" value="0" oninput="hitungPreviewPinjaman()">
+          </div>
+          <div class="form-group">
+            <label>Total Bunga / Margin (Rp) *</label>
+            <input type="number" id="pjmBunga" required min="0" value="0" oninput="hitungPreviewPinjaman()">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tenor / Lama Cicilan (Bulan) *</label>
+          <input type="number" id="pjmTenor" required min="1" value="6" oninput="hitungPreviewPinjaman()">
+        </div>
+        <div style="background-color: var(--warning-bg); border: 1px solid #fcd34d; padding: 10px 12px; border-radius: 9px; font-size: 13px; color: var(--text-primary);">
+          <div>Total Kewajiban (Pokok + Bunga): <strong id="prevTotalKewajiban">Rp 0</strong></div>
+          <div>Estimasi Cicilan per Bulan: <strong id="prevCicilanBulan">Rp 0</strong></div>
+          <div style="margin-top: 4px; font-size: 12px; color: var(--text-secondary);">*Dana pokok sebesar <strong id="prevPokokKas">Rp 0</strong> akan otomatis dicatat sebagai <strong>Pemasukan</strong> di Buku Kas.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalPinjaman')">Batal</button>
+          <button type="submit" class="btn btn-primary">Cairkan & Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ANGSURAN -->
+  <div class="modal-backdrop" id="modalAngsuran">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Pembayaran Cicilan Unit</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalAngsuran')" aria-label="Tutup">✕</button>
+      </div>
+      <form onsubmit="submitAngsuran(event)">
+        <input type="hidden" id="angPinjamanId">
+        <div id="angInfoBox" style="background-color: var(--bg-subtle); border: 1px solid var(--border-soft); padding: 10px 12px; border-radius: 9px; margin-bottom: 12px; font-size: 13px;"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tanggal Pembayaran *</label>
+            <input type="date" id="angTanggal" required>
+          </div>
+          <div class="form-group">
+            <label>Nominal Bayar (Rp) *</label>
+            <input type="number" id="angNominal" required min="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Keterangan Pembayaran</label>
+          <input type="text" id="angKeterangan" placeholder="Contoh: Setoran cicilan bulan ini">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalAngsuran')">Batal</button>
+          <button type="submit" class="btn btn-success">Konfirmasi Bayar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL STRUK SATUAN (KHUSUS MODE ADMIN) -->
+  <div class="modal-backdrop" id="modalStruk">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Struk Tagihan Air</h3>
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <button type="button" class="btn btn-outline btn-sm admin-only" onclick="openEditStrukModal(true)">Edit Format</button>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('modalStruk')" aria-label="Tutup">✕</button>
+        </div>
+      </div>
+      <div id="strukContent" class="struk-paper"></div>
+
+      <div class="struk-actions admin-only">
+        <button type="button" class="btn btn-primary btn-full" onclick="cetakStrukPonsel()">
+          Cetak / Print (HP & Printer)
+        </button>
+        <button type="button" class="btn btn-success" onclick="cetakViaRawBT()">
+          Thermal Bluetooth (RawBT)
+        </button>
+        <button type="button" class="btn btn-outline" onclick="salinTeksStruk()">
+          Salin Teks Struk
+        </button>
+        <button type="button" class="btn btn-outline btn-full" onclick="kirimStrukWhatsApp()">
+          Kirim Struk via WhatsApp
+        </button>
+      </div>
+
+      <div class="modal-footer" style="margin-top: 12px;">
+        <button type="button" class="btn btn-outline" style="width: 100%;" onclick="closeModal('modalStruk')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT FORMAT & TEKS STRUK (KHUSUS MODE ADMIN) -->
+  <div class="modal-backdrop" id="modalEditStruk">
+    <div class="modal" style="max-width: 780px;">
+      <div class="modal-header">
+        <h3>Edit Format & Teks Struk Tagihan</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modalEditStruk')" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="settings-grid" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));">
+        <div>
+          <form onsubmit="submitStrukConfig(event)">
+            <input type="hidden" id="cfgReturnToStrukModal" value="0">
+            <div class="form-group">
+              <label for="cfgStrukHeaderTitle">Judul Atas Struk *</label>
+              <input type="text" id="cfgStrukHeaderTitle" required oninput="updateStrukConfigPreview()" placeholder="Contoh: UNIT PENGELOLA AIR BERSIH PEMUDA">
+            </div>
+            <div class="form-group">
+              <label for="cfgStrukSubHeader">Subjudul / Alamat Unit (Opsional)</label>
+              <input type="text" id="cfgStrukSubHeader" oninput="updateStrukConfigPreview()" placeholder="Contoh: Desa / RT / Kontak Pengurus">
+            </div>
+            <div class="form-group">
+              <label for="cfgStrukDocTitle">Judul Dokumen Struk *</label>
+              <input type="text" id="cfgStrukDocTitle" required oninput="updateStrukConfigPreview()" placeholder="Contoh: BUKTI TAGIHAN PEMAKAIAN AIR">
+            </div>
+
+            <div class="form-group">
+              <label>Opsi Informasi pada Struk</label>
+              <div class="checkbox-list">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="cfgStrukShowSubHeader" checked onchange="updateStrukConfigPreview()">
+                  <span>Tampilkan subjudul / alamat unit</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="cfgStrukShowNoReg" checked onchange="updateStrukConfigPreview()">
+                  <span>Tampilkan Nomor Registrasi pelanggan</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="cfgStrukShowMeterDetail" checked onchange="updateStrukConfigPreview()">
+                  <span>Tampilkan rincian Meter Awal & Meter Akhir</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="cfgStrukShowStatus" onchange="updateStrukConfigPreview()">
+                  <span>Tampilkan Status & Tanggal Pembayaran</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cfgStrukFooter">Catatan Kaki / Footer Struk</label>
+              <textarea id="cfgStrukFooter" oninput="updateStrukConfigPreview()" placeholder="Contoh: Simpanlah struk ini sebagai bukti pembayaran Anda. Terima kasih."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan Format Struk</button>
+              <button type="button" class="btn btn-outline" onclick="resetStrukConfigDefault()">Reset Default</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="background-color: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px;">
+          <div style="font-size: 13px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">Pratinjau Struk (Live Preview)</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Tampilan otomatis berubah saat Anda mengetik atau mencentang opsi.</div>
+          <div id="editStrukLivePreview" class="struk-paper" style="max-width: 340px; margin: 0 auto;"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalEditStruk')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRINT MASSAL (1 LEMBAR PER PELANGGAN - KHUSUS MODE ADMIN) -->
+  <div class="modal-backdrop" id="modalBulkPrint">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3>Print Semua Struk (1 Lembar/Plg)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalBulkPrint')" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="bulkPeriodeSelect">Filter Periode Tagihan</label>
+          <select id="bulkPeriodeSelect" onchange="updateBulkPrintPreviewCount()">
+            <option value="ALL">Semua Periode</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bulkStatusSelect">Filter Status Tagihan</label>
+          <select id="bulkStatusSelect" onchange="updateBulkPrintPreviewCount()">
+            <option value="ALL">Semua Status</option>
+            <option value="Belum Lunas">Belum Lunas Saja</option>
+            <option value="Lunas">Lunas Saja</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bulkCountBox" style="background-color: var(--primary-bg); color: var(--text-primary); padding: 11px 13px; border-radius: 9px; font-size: 13.5px; margin-bottom: 12px;">
+        Total struk siap dicetak: <strong>0 lembar</strong> (1 lembar per pelanggan)
+      </div>
+
+      <div class="struk-actions">
+        <button type="button" class="btn btn-primary btn-full" onclick="executeBulkPrintWindow()">
+          Cetak Semua (1 Lembar per Pelanggan)
+        </button>
+        <button type="button" class="btn btn-success" onclick="executeBulkRawBT()">
+          Thermal Bluetooth (RawBT)
+        </button>
+        <button type="button" class="btn btn-outline" onclick="copyAllBulkStrukText()">
+          Salin Semua Teks Struk
+        </button>
+      </div>
+
+      <div class="modal-footer" style="margin-top: 12px;">
+        <button type="button" class="btn btn-outline" style="width: 100%;" onclick="closeModal('modalBulkPrint')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KUSTOM (PENGGANTI CONFIRM BAWAAN) -->
+  <div class="modal-backdrop" id="modalConfirm">
+    <div class="modal" style="max-width: 390px;">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Konfirmasi</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalConfirm')" aria-label="Tutup">✕</button>
+      </div>
+      <p id="confirmModalMessage" class="confirm-text">Apakah Anda yakin ingin melanjutkan?</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalConfirm')">Batal</button>
+        <button type="button" class="btn btn-primary" id="confirmModalOkBtn" onclick="executeConfirmCallback()">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PEMBAYARAN AIR DI BUKU KAS -->
+  <div class="modal-backdrop" id="modalDetailKasAir">
+    <div class="modal" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3>Rincian Pemasukan Pembayaran Air</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalDetailKasAir')" aria-label="Tutup">✕</button>
+      </div>
+      <div id="detailKasAirSummary" style="background-color: var(--primary-bg); color: var(--text-primary); padding: 10px 12px; border-radius: 9px; margin-bottom: 12px; font-size: 13.5px;"></div>
+      <div class="responsive-table-card" style="max-height: 360px; overflow-y: auto; border: 1px solid var(--border-soft); border-radius: 9px;">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Pelanggan & No. Reg</th>
+              <th>Periode</th>
+              <th>Tgl Bayar</th>
+              <th>Nominal</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyDetailKasAir"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="closeModal('modalDetailKasAir')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * ISI URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI SEBELUM DEPLOY KE NETLIFY
+     * Contoh: "https://script.google.com/macros/s/AKfycbx.../exec"
+     */
+    const DEFAULT_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw7PTde2P-Q7ARwA4TGPRXYpK2T9Hc3OB6qglwIt9PX8KmOc7dZ-CKliOQkiB7hArCWww/exec";
+    const GAS_URL_STORAGE_KEY = "upab_gas_webapp_url_v1";
+    const STRUK_STORAGE_KEY = "upab_struk_config_v1";
+    const DATA_CACHE_STORAGE_KEY = "upab_app_state_cache_v1";
+
+    function saveLocalStateCache(stateObj) {
+      try {
+        if (stateObj && typeof stateObj === "object") {
+          localStorage.setItem(DATA_CACHE_STORAGE_KEY, JSON.stringify(stateObj));
+        }
+      } catch (e) {}
+    }
+
+    function loadLocalStateCache() {
+      try {
+        const raw = localStorage.getItem(DATA_CACHE_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function getGasWebAppUrl() {
+      try {
+        const saved = localStorage.getItem(GAS_URL_STORAGE_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return (DEFAULT_GAS_WEBAPP_URL || "").trim();
+    }
+
+    /**
+     * Jembatan komunikasi universal:
+     * - Jika dibuka di dalam Google Apps Script iframe -> memakai google.script.run
+     * - Jika dipublikasikan ke Netlify / hosting statis -> memakai fetch() POST ke Web App GAS
+     */
+    function callServerApi(action, params = {}) {
+      return new Promise((resolve, reject) => {
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(err => reject(new Error(err && err.message ? err.message : "Terjadi kesalahan server")));
+
+          switch (action) {
+            case "getAllData": return runner.getAllData();
+            case "verifyAdminPassword": return runner.verifyAdminPassword(params.password);
+            case "saveMasterPelanggan": return runner.saveMasterPelanggan(params.password, params.payload);
+            case "deleteMasterPelanggan": return runner.deleteMasterPelanggan(params.password, params.idPelanggan);
+            case "savePelanggan": return runner.savePelanggan(params.password, params.payload);
+            case "deletePelanggan": return runner.deletePelanggan(params.password, params.id);
+            case "savePublicInfo": return runner.savePublicInfo(params.password, params.payload);
+            case "saveStrukConfig": return runner.saveStrukConfig(params.password, params.payload);
+            case "changeAdminPassword": return runner.changeAdminPassword(params.currentPassword, params.newPassword);
+            case "saveKas": return runner.saveKas(params.password, params.payload);
+            case "deleteKas": return runner.deleteKas(params.password, params.id);
+            case "savePinjaman": return runner.savePinjaman(params.password, params.payload);
+            case "bayarAngsuran": return runner.bayarAngsuran(params.password, params.payload);
+            case "deletePinjaman": return runner.deletePinjaman(params.password, params.idPinjaman);
+            default: return reject(new Error("Action tidak dikenal: " + action));
+          }
+        }
+
+        const apiUrl = getGasWebAppUrl();
+        if (!apiUrl) {
+          return reject(new Error("URL Web App Google Apps Script belum diatur. Buka Mode Admin > Pengaturan > Koneksi Google Apps Script."));
+        }
+
+        // Gunakan GET langsung untuk getAllData agar bebas latensi redirect POST GAS
+        if (action === "getAllData") {
+          const sep = apiUrl.includes("?") ? "&" : "?";
+          const fetchUrl = `${apiUrl}${sep}action=getAllData${params.nocache ? "&nocache=1" : ""}&_t=${Date.now()}`;
+          fetch(fetchUrl, { method: "GET" })
+            .then(async res => {
+              const text = await res.text();
+              let parsed;
+              try {
+                parsed = JSON.parse(text);
+              } catch (e) {
+                throw new Error("Respons server tidak valid. Pastikan Web App GAS sudah di-deploy dengan akses 'Anyone' (Siapa saja).");
+              }
+              if (!parsed.ok) {
+                throw new Error(parsed.error || "Permintaan gagal diproses server.");
+              }
+              resolve(parsed.data);
+            })
+            .catch(err => reject(err));
+          return;
+        }
+
+        fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...params })
+        })
+          .then(async res => {
+            const text = await res.text();
+            let parsed;
+            try {
+              parsed = JSON.parse(text);
+            } catch (e) {
+              throw new Error("Respons server tidak valid. Pastikan Web App GAS sudah di-deploy dengan akses 'Anyone' (Siapa saja).");
+            }
+            if (!parsed.ok) {
+              throw new Error(parsed.error || "Permintaan gagal diproses server.");
+            }
+            resolve(parsed.data);
+          })
+          .catch(err => reject(err));
+      });
+    }
+
+    function getDefaultStrukConfig() {
+      const info = (appState && appState.publicInfo) || {};
+      return {
+        headerTitle: info.appTitle || "Unit Pengelola Air Bersih Pemuda",
+        subHeader: info.appSubtitle || "Transparansi Tagihan, Buku Kas & Operasional Unit",
+        docTitle: "BUKTI TAGIHAN PEMAKAIAN AIR",
+        showSubHeader: true,
+        showNoReg: true,
+        showMeterDetail: true,
+        showStatus: false,
+        footerText: "Simpanlah struk ini sebagai bukti pembayaran Anda.\nTerima kasih."
+      };
+    }
+
+    function loadStrukConfig() {
+      const base = getDefaultStrukConfig();
+      let localParsed = {};
+      try {
+        const raw = localStorage.getItem(STRUK_STORAGE_KEY);
+        if (raw) localParsed = JSON.parse(raw) || {};
+      } catch (e) {}
+
+      const serverCfg = (appState && appState.publicInfo && appState.publicInfo.strukConfig)
+        ? appState.publicInfo.strukConfig
+        : {};
+
+      return { ...base, ...localParsed, ...serverCfg };
+    }
+
+    let appState = {
+      publicInfo: {
+        appTitle: "Unit Pengelola Air Bersih Pemuda",
+        appSubtitle: "Transparansi Tagihan, Buku Kas & Operasional Unit",
+        tarifPerM3: 3000,
+        bebanPerBulan: 5000,
+        catatanUmum: "Pembayaran tagihan air bersih dilayani setiap hari melalui pengurus unit."
+      },
+      masterPelanggan: [],
+      pelanggan: [],
+      kas: [],
+      pinjaman: [],
+      angsuran: [],
+      lastSync: "-"
+    };
+
+    let strukConfig = loadStrukConfig();
+    let adminSecret = "";
+    let isAdmin = false;
+    let activeStrukData = null;
+    let confirmCallbackFn = null;
+
+    const todayStr = () => new Date().toISOString().split('T')[0];
+
+    function formatRp(num) {
+      return "Rp " + (Number(num) || 0).toLocaleString("id-ID");
+    }
+
+    function setLoading(active) {
+      const bar = document.getElementById("loaderBar");
+      bar.style.width = active ? "75%" : "100%";
+      if (!active) {
+        setTimeout(() => { bar.style.width = "0%"; }, 250);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const fallbackBtn = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+        if (fallbackBtn) fallbackBtn.classList.add("active");
+      }
+      const panelEl = document.getElementById("panel-" + tabName);
+      if (panelEl) panelEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openConfirmModal(title, message, onConfirm, isDanger = false) {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMessage").textContent = message;
+      const okBtn = document.getElementById("confirmModalOkBtn");
+      okBtn.className = isDanger ? "btn btn-danger" : "btn btn-primary";
+      okBtn.textContent = isDanger ? "Ya, Hapus" : "Ya, Lanjutkan";
+      confirmCallbackFn = onConfirm;
+      openModal("modalConfirm");
+    }
+
+    function executeConfirmCallback() {
+      closeModal("modalConfirm");
+      if (typeof confirmCallbackFn === "function") {
+        const fn = confirmCallbackFn;
+        confirmCallbackFn = null;
+        fn();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const urlInput = document.getElementById("setGasApiUrl");
+      if (urlInput) urlInput.value = getGasWebAppUrl();
+
+      // Tampilkan data cache lokal secara instan (0 ms) sambil sinkronisasi latar belakang
+      const cachedState = loadLocalStateCache();
+      if (cachedState) {
+        appState = { ...appState, ...cachedState };
+        appState.masterPelanggan = appState.masterPelanggan || [];
+        appState.pelanggan = appState.pelanggan || [];
+        appState.kas = appState.kas || [];
+        appState.pinjaman = appState.pinjaman || [];
+        appState.angsuran = appState.angsuran || [];
+        strukConfig = loadStrukConfig();
+        renderAll();
+      }
+      loadData(false);
+    });
+
+    function loadData(forceRefresh = true) {
+      setLoading(true);
+      callServerApi("getAllData", { nocache: forceRefresh })
+        .then(res => {
+          appState = res || appState;
+          appState.masterPelanggan = appState.masterPelanggan || [];
+          appState.pelanggan = appState.pelanggan || [];
+          appState.kas = appState.kas || [];
+          appState.pinjaman = appState.pinjaman || [];
+          appState.angsuran = appState.angsuran || [];
+          saveLocalStateCache(appState);
+          strukConfig = loadStrukConfig();
+          renderAll();
+          setLoading(false);
+        })
+        .catch(err => {
+          strukConfig = loadStrukConfig();
+          renderAll();
+          setLoading(false);
+          showToast(err && err.message ? err.message : "Periksa koneksi Web App GAS");
+        });
+    }
+
+    function submitGasApiUrl(e) {
+      e.preventDefault();
+      const val = document.getElementById("setGasApiUrl").value.trim();
+      if (!val.startsWith("https://")) {
+        showToast("URL harus diawali https://");
+        return;
+      }
+      try {
+        localStorage.setItem(GAS_URL_STORAGE_KEY, val);
+      } catch (err) {}
+      showToast("URL Web App disimpan. Mengambil data...");
+      loadData();
+    }
+
+    function testGasConnection() {
+      const val = document.getElementById("setGasApiUrl").value.trim();
+      if (!val) {
+        showToast("Masukkan URL Web App terlebih dahulu");
+        return;
+      }
+      try {
+        localStorage.setItem(GAS_URL_STORAGE_KEY, val);
+      } catch (err) {}
+      setLoading(true);
+      callServerApi("getAllData")
+        .then(res => {
+          appState = res || appState;
+          renderAll();
+          setLoading(false);
+          showToast("Koneksi berhasil! Data terhubung dengan Google Sheets.");
+        })
+        .catch(err => {
+          setLoading(false);
+          showToast("Koneksi gagal: " + err.message);
+        });
+    }
+
+    function handleLockClick() {
+      if (isAdmin) {
+        openConfirmModal(
+          "Keluar Mode Admin",
+          "Keluar dari Mode Admin dan kembali ke tampilan Mode Umum?",
+          () => {
+            const panelMaster = document.getElementById("panel-master");
+            const panelPengaturan = document.getElementById("panel-pengaturan");
+            closeModal("modalEditStruk");
+            closeModal("modalStruk");
+            closeModal("modalBulkPrint");
+            if ((panelMaster && panelMaster.classList.contains("active")) ||
+                (panelPengaturan && panelPengaturan.classList.contains("active"))) {
+              switchTab("beranda", document.querySelector('.nav-item[data-tab="beranda"]'));
+            }
+            isAdmin = false;
+            adminSecret = "";
+            document.body.classList.remove("is-admin");
+            document.getElementById("lockBtn").classList.remove("active-admin");
+            renderAll();
+            showToast("Kembali ke tampilan umum");
+          },
+          false
+        );
+      } else {
+        document.getElementById("adminPasswordInput").value = "";
+        openModal("modalLogin");
+        setTimeout(() => document.getElementById("adminPasswordInput").focus(), 100);
+      }
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById("adminPasswordInput").value;
+      if (!(typeof google !== "undefined" && google.script && google.script.run) && !getGasWebAppUrl()) {
+        const promptUrl = prompt("Masukkan URL Web App Google Apps Script (/exec) terlebih dahulu:");
+        if (promptUrl && promptUrl.trim()) {
+          localStorage.setItem(GAS_URL_STORAGE_KEY, promptUrl.trim());
+          const urlInput = document.getElementById("setGasApiUrl");
+          if (urlInput) urlInput.value = promptUrl.trim();
+        } else {
+          showToast("URL Web App diperlukan untuk verifikasi admin");
+          return;
+        }
+      }
+      setLoading(true);
+      callServerApi("verifyAdminPassword", { password: inputPass })
+        .then(valid => {
+          setLoading(false);
+          if (valid) {
+            isAdmin = true;
+            adminSecret = inputPass;
+            document.body.classList.add("is-admin");
+            document.getElementById("lockBtn").classList.add("active-admin");
+            closeModal("modalLogin");
+            renderAll();
+            showToast("Mode Admin Aktif");
+          } else {
+            document.getElementById("adminPasswordInput").value = "";
+            showToast("Sandi tidak sesuai");
+          }
+        })
+        .catch(err => {
+          setLoading(false);
+          showToast(err && err.message ? err.message : "Terjadi kesalahan verifikasi");
+        });
+    }
+
+    function renderAll() {
+      const info = appState.publicInfo || {};
+      const title = info.appTitle || "Unit Pengelola Air Bersih Pemuda";
+      const subtitle = info.appSubtitle || "Transparansi Tagihan, Buku Kas & Operasional Unit";
+      const tarif = info.tarifPerM3 !== undefined ? Number(info.tarifPerM3) : 3000;
+      const beban = info.bebanPerBulan !== undefined ? Number(info.bebanPerBulan) : 5000;
+      const catatan = info.catatanUmum || "";
+
+      document.title = title;
+      document.getElementById("headerTitle").textContent = title;
+      document.getElementById("headerSubtitle").textContent = subtitle;
+
+      document.getElementById("infoHargaKubik").textContent = `${formatRp(tarif)} / m³`;
+      document.getElementById("infoBebanBulanan").textContent = `${formatRp(beban)} / bln`;
+      document.getElementById("infoCatatanUmum").textContent = catatan;
+
+      document.getElementById("setAppTitle").value = title;
+      document.getElementById("setAppSubtitle").value = subtitle;
+      document.getElementById("setTarifM3").value = tarif;
+      document.getElementById("setBebanBulan").value = beban;
+      document.getElementById("setCatatanUmum").value = catatan;
+
+      document.getElementById("lastSyncText").textContent = appState.lastSync || "-";
+      renderSummary();
+      renderPelanggan();
+      renderMasterPelanggan();
+      renderKas();
+      renderCicilan();
+    }
+
+    function renderSummary() {
+      let masuk = 0, keluar = 0;
+      appState.kas.forEach(k => {
+        const nom = Number(k.Nominal) || 0;
+        if (k.Jenis === "Pemasukan") masuk += nom;
+        else keluar += nom;
+      });
+      const saldo = masuk - keluar;
+      document.getElementById("statSaldoKas").textContent = formatRp(saldo);
+      document.getElementById("statKasFlow").textContent = `Masuk: ${formatRp(masuk)} • Keluar: ${formatRp(keluar)}`;
+
+      let totalTagihan = 0, belumBayar = 0, countLunas = 0, countBelum = 0, totalKubik = 0;
+      appState.pelanggan.forEach(p => {
+        const tag = Number(p.Total_Tagihan) || 0;
+        totalTagihan += tag;
+        totalKubik += Number(p.Pemakaian_M3) || 0;
+        if (p.Status_Bayar === "Lunas") {
+          countLunas++;
+        } else {
+          countBelum++;
+          belumBayar += tag;
+        }
+      });
+      document.getElementById("statTotalTagihan").textContent = formatRp(totalTagihan);
+      document.getElementById("statLunasCount").textContent = `${countLunas} Lunas`;
+      document.getElementById("statBelumBayar").textContent = `Belum Lunas: ${formatRp(belumBayar)} (${countBelum} Pelanggan)`;
+      document.getElementById("statTotalKubik").textContent = `${totalKubik.toLocaleString("id-ID")} m³`;
+      document.getElementById("statTotalPelanggan").textContent = `Dari ${appState.pelanggan.length} data tagihan`;
+
+      let totalKewajiban = 0, sisaHutang = 0;
+      appState.pinjaman.forEach(pj => {
+        totalKewajiban += Number(pj.Total_Kewajiban) || 0;
+        sisaHutang += Number(pj.Sisa_Tanggungan) || 0;
+      });
+      document.getElementById("statSisaHutang").textContent = formatRp(sisaHutang);
+      document.getElementById("statDetailHutang").textContent = `Total Kewajiban: ${formatRp(totalKewajiban)}`;
+    }
+
+    /* ================= EDIT FORMAT STRUK (KHUSUS MODE ADMIN) ================= */
+    function openEditStrukModal(fromStrukModal = false) {
+      if (!isAdmin) {
+        showToast("Masuk ke Mode Admin terlebih dahulu");
+        return;
+      }
+      if (fromStrukModal) {
+        closeModal("modalStruk");
+      }
+      strukConfig = loadStrukConfig();
+      document.getElementById("cfgReturnToStrukModal").value = fromStrukModal ? "1" : "0";
+      document.getElementById("cfgStrukHeaderTitle").value = strukConfig.headerTitle || "";
+      document.getElementById("cfgStrukSubHeader").value = strukConfig.subHeader || "";
+      document.getElementById("cfgStrukDocTitle").value = strukConfig.docTitle || "";
+      document.getElementById("cfgStrukShowSubHeader").checked = Boolean(strukConfig.showSubHeader);
+      document.getElementById("cfgStrukShowNoReg").checked = Boolean(strukConfig.showNoReg);
+      document.getElementById("cfgStrukShowMeterDetail").checked = Boolean(strukConfig.showMeterDetail);
+      document.getElementById("cfgStrukShowStatus").checked = Boolean(strukConfig.showStatus);
+      document.getElementById("cfgStrukFooter").value = strukConfig.footerText || "";
+      updateStrukConfigPreview();
+      openModal("modalEditStruk");
+    }
+
+    function readStrukConfigFromForm() {
+      return {
+        headerTitle: document.getElementById("cfgStrukHeaderTitle").value.trim() || "Unit Pengelola Air Bersih Pemuda",
+        subHeader: document.getElementById("cfgStrukSubHeader").value.trim(),
+        docTitle: document.getElementById("cfgStrukDocTitle").value.trim() || "BUKTI TAGIHAN PEMAKAIAN AIR",
+        showSubHeader: document.getElementById("cfgStrukShowSubHeader").checked,
+        showNoReg: document.getElementById("cfgStrukShowNoReg").checked,
+        showMeterDetail: document.getElementById("cfgStrukShowMeterDetail").checked,
+        showStatus: document.getElementById("cfgStrukShowStatus").checked,
+        footerText: document.getElementById("cfgStrukFooter").value.trim()
+      };
+    }
+
+    function updateStrukConfigPreview() {
+      const tempCfg = readStrukConfigFromForm();
+      const sampleData = activeStrukData || ((appState.pelanggan && appState.pelanggan.length > 0)
+        ? appState.pelanggan[appState.pelanggan.length - 1]
+        : {
+            Nama_Pelanggan: "Bpk. Ahmad",
+            Alamat_RT: "REG-001",
+            Periode: "Desember 2026",
+            Meter_Awal: 120,
+            Meter_Akhir: 135,
+            Pemakaian_M3: 15,
+            Tarif_Per_M3: (appState.publicInfo && appState.publicInfo.tarifPerM3) || 3000,
+            Biaya_Beban: (appState.publicInfo && appState.publicInfo.bebanPerBulan) || 5000,
+            Total_Tagihan: 50000,
+            Status_Bayar: "Belum Lunas",
+            Tanggal_Bayar: ""
+          });
+      document.getElementById("editStrukLivePreview").innerHTML = buildStrukInnerHtml(sampleData, tempCfg);
+    }
+
+    function submitStrukConfig(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      strukConfig = readStrukConfigFromForm();
+      try {
+        localStorage.setItem(STRUK_STORAGE_KEY, JSON.stringify(strukConfig));
+      } catch (err) {}
+      if (!appState.publicInfo) appState.publicInfo = {};
+      appState.publicInfo.strukConfig = strukConfig;
+      saveLocalStateCache(appState);
+
+      const shouldReopenStruk = document.getElementById("cfgReturnToStrukModal").value === "1" && activeStrukData;
+      closeModal("modalEditStruk");
+      if (shouldReopenStruk) {
+        lihatStruk(activeStrukData);
+      }
+
+      showToast("Format struk disimpan! Menyinkronkan...");
+      callServerApi("saveStrukConfig", { password: adminSecret, payload: strukConfig })
+        .then(() => {
+          showToast("Format struk tersinkron ke Google Sheets");
+        })
+        .catch(() => {
+          showToast("Format struk tersimpan di perangkat ini");
+        });
+    }
+
+    function resetStrukConfigDefault() {
+      if (!isAdmin) return;
+      strukConfig = getDefaultStrukConfig();
+      try {
+        localStorage.removeItem(STRUK_STORAGE_KEY);
+      } catch (err) {}
+      if (!appState.publicInfo) appState.publicInfo = {};
+      appState.publicInfo.strukConfig = strukConfig;
+      saveLocalStateCache(appState);
+
+      document.getElementById("cfgStrukHeaderTitle").value = strukConfig.headerTitle || "";
+      document.getElementById("cfgStrukSubHeader").value = strukConfig.subHeader || "";
+      document.getElementById("cfgStrukDocTitle").value = strukConfig.docTitle || "";
+      document.getElementById("cfgStrukShowSubHeader").checked = Boolean(strukConfig.showSubHeader);
+      document.getElementById("cfgStrukShowNoReg").checked = Boolean(strukConfig.showNoReg);
+      document.getElementById("cfgStrukShowMeterDetail").checked = Boolean(strukConfig.showMeterDetail);
+      document.getElementById("cfgStrukShowStatus").checked = Boolean(strukConfig.showStatus);
+      document.getElementById("cfgStrukFooter").value = strukConfig.footerText || "";
+      updateStrukConfigPreview();
+
+      showToast("Format struk direset! Menyinkronkan...");
+      callServerApi("saveStrukConfig", { password: adminSecret, payload: strukConfig })
+        .then(() => {
+          showToast("Format struk default tersinkron ke Google Sheets");
+        })
+        .catch(() => {
+          showToast("Format struk dikembalikan ke default");
+        });
+    }
+
+    /* ================= MASTER DATA PELANGGAN ================= */
+    function renderMasterPelanggan() {
+      const q = document.getElementById("searchMaster").value.toLowerCase();
+      const statusFilter = document.getElementById("filterStatusMaster").value;
+      const tbody = document.getElementById("tbodyMaster");
+
+      const filtered = appState.masterPelanggan.filter(m => {
+        const matchText = (String(m.Nama_Pelanggan || "") + " " + String(m.No_Registrasi || "")).toLowerCase().includes(q);
+        const st = m.Status_Aktif || "Aktif";
+        const matchStatus = statusFilter === "ALL" || st === statusFilter;
+        return matchText && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada data pelanggan. Klik "+ Tambah Data Pelanggan" untuk menambahkan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        const st = m.Status_Aktif || "Aktif";
+        const isAktif = st === "Aktif";
+        return `
+          <tr>
+            <td data-label="Nama Pelanggan"><div class="cell-val"><strong>${escapeHtml(m.Nama_Pelanggan)}</strong></div></td>
+            <td data-label="Nomor Registrasi" class="num"><div class="cell-val"><span class="badge badge-info">${escapeHtml(m.No_Registrasi)}</span></div></td>
+            <td data-label="Meter Terakhir" class="num"><div class="cell-val"><strong>${Number(m.Meter_Terakhir) || 0} m³</strong></div></td>
+            <td data-label="Status"><div class="cell-val"><span class="badge ${isAktif ? 'badge-success' : 'badge-danger'}">${escapeHtml(st)}</span></div></td>
+            <td data-label="Aksi">
+              <div class="cell-val">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm" onclick='openMasterModal(${JSON.stringify(m).replace(/'/g, "&#39;")})'>Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="hapusMasterPelanggan('${m.ID_Pelanggan}')">Hapus</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openMasterModal(data = null) {
+      document.getElementById("modalMasterTitle").textContent = data ? "Edit Data Pelanggan" : "Tambah Data Pelanggan";
+      document.getElementById("mstId").value = data ? data.ID_Pelanggan : "";
+      document.getElementById("mstNama").value = data ? data.Nama_Pelanggan : "";
+      document.getElementById("mstNoReg").value = data ? data.No_Registrasi : "";
+      document.getElementById("mstMeter").value = data ? (Number(data.Meter_Terakhir) || 0) : 0;
+      document.getElementById("mstStatus").value = data && data.Status_Aktif ? data.Status_Aktif : "Aktif";
+      openModal("modalMaster");
+    }
+
+    function submitMasterPelanggan(e) {
+      e.preventDefault();
+      const payload = {
+        ID_Pelanggan: document.getElementById("mstId").value,
+        Nama_Pelanggan: document.getElementById("mstNama").value,
+        No_Registrasi: document.getElementById("mstNoReg").value,
+        Meter_Terakhir: Number(document.getElementById("mstMeter").value) || 0,
+        Status_Aktif: document.getElementById("mstStatus").value
+      };
+
+      // Optimistic UI update agar terasa instan
+      if (payload.ID_Pelanggan) {
+        const idx = appState.masterPelanggan.findIndex(m => String(m.ID_Pelanggan) === String(payload.ID_Pelanggan));
+        if (idx > -1) appState.masterPelanggan[idx] = { ...appState.masterPelanggan[idx], ...payload };
+      } else {
+        appState.masterPelanggan.push({ ...payload, ID_Pelanggan: "TMP-" + Date.now() });
+      }
+      renderAll();
+      closeModal("modalMaster");
+      setLoading(true);
+      showToast("Menyimpan ke Google Sheets...");
+
+      callServerApi("saveMasterPelanggan", { password: adminSecret, payload })
+        .then(res => {
+          appState = res;
+          saveLocalStateCache(appState);
+          renderAll();
+          setLoading(false);
+          showToast("Data pelanggan tersinkronisasi");
+        })
+        .catch(err => {
+          setLoading(false);
+          loadData(true);
+          showToast(err.message);
+        });
+    }
+
+    function hapusMasterPelanggan(idPelanggan) {
+      openConfirmModal(
+        "Hapus Data Pelanggan",
+        "Hapus pelanggan ini dari daftar master? Riwayat tagihan lama tidak ikut terhapus.",
+        () => {
+          appState.masterPelanggan = appState.masterPelanggan.filter(m => String(m.ID_Pelanggan) !== String(idPelanggan));
+          renderAll();
+          setLoading(true);
+          callServerApi("deleteMasterPelanggan", { password: adminSecret, idPelanggan })
+            .then(res => {
+              appState = res;
+              saveLocalStateCache(appState);
+              renderAll();
+              setLoading(false);
+              showToast("Data pelanggan dihapus");
+            })
+            .catch(err => {
+              setLoading(false);
+              loadData(true);
+              showToast(err.message);
+            });
+        },
+        true
+      );
+    }
+
+    /* ================= DATA & TAGIHAN AIR ================= */
+    function renderPelanggan() {
+      const q = document.getElementById("searchPelanggan").value.toLowerCase();
+      const statusFilter = document.getElementById("filterStatusPelanggan").value;
+      const tbody = document.getElementById("tbodyPelanggan");
+
+      const filtered = appState.pelanggan.filter(p => {
+        const matchText = (String(p.Nama_Pelanggan || "") + " " + String(p.Alamat_RT || "") + " " + String(p.Periode || "") + " " + String(p.Tanggal_Bayar || "")).toLowerCase().includes(q);
+        const matchStatus = statusFilter === "ALL" || p.Status_Bayar === statusFilter;
+        return matchText && matchStatus;
+      });
+
+      const colSpan = isAdmin ? 7 : 6;
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="empty-state">Tidak ada data tagihan air yang cocok.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice().reverse().map(p => {
+        const isLunas = p.Status_Bayar === "Lunas";
+        const encoded = JSON.stringify(p).replace(/'/g, "&#39;");
+        return `
+          <tr>
+            <td data-label="Pelanggan & No. Reg">
+              <div class="cell-val">
+                <strong>${escapeHtml(p.Nama_Pelanggan)}</strong><br>
+                <span style="font-size:12.5px; color:var(--text-secondary);">No. Reg: <strong>${escapeHtml(p.Alamat_RT || "-")}</strong></span>
+              </div>
+            </td>
+            <td data-label="Periode"><div class="cell-val"><span class="badge badge-info">${escapeHtml(p.Periode)}</span></div></td>
+            <td data-label="Meteran (m³)" class="num">
+              <div class="cell-val">
+                <strong>${p.Pemakaian_M3} m³</strong><br>
+                <span style="font-size:12px; color:var(--text-secondary);">${p.Meter_Awal} → ${p.Meter_Akhir}</span>
+              </div>
+            </td>
+            <td data-label="Tarif & Beban" class="num" style="font-size:12.5px; color:var(--text-secondary);">
+              <div class="cell-val">
+                Harga/m³: <strong style="color:var(--text-primary);">${formatRp(p.Tarif_Per_M3)}</strong><br>
+                Beban/Bln: <strong style="color:var(--text-primary);">${formatRp(p.Biaya_Beban)}</strong>
+              </div>
+            </td>
+            <td data-label="Total Tagihan" class="num"><div class="cell-val"><strong>${formatRp(p.Total_Tagihan)}</strong></div></td>
+            <td data-label="Status & Tgl Bayar">
+              <div class="cell-val">
+                <span class="badge ${isLunas ? 'badge-success' : 'badge-danger'}">${escapeHtml(p.Status_Bayar)}</span>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">
+                  Tgl Bayar: <strong style="color:var(--text-primary);">${p.Tanggal_Bayar ? escapeHtml(p.Tanggal_Bayar) : 'Belum dibayar'}</strong>
+                </div>
+              </div>
+            </td>
+            <td data-label="Aksi Admin" class="admin-only-cell">
+              <div class="cell-val">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm" onclick='lihatStruk(${encoded})'>Struk</button>
+                  ${!isLunas ? `<button class="btn btn-success btn-sm" onclick='lunasiCepat(${encoded})'>Lunasi</button>` : ''}
+                  <button class="btn btn-outline btn-sm" onclick='openPelangganModal(${encoded})'>Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="hapusPelanggan('${p.ID}')">Hapus</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function populateMasterSelectDropdown(selectedId = "") {
+      const sel = document.getElementById("plgSelectMaster");
+      const aktifList = appState.masterPelanggan.filter(m => (m.Status_Aktif || "Aktif") === "Aktif");
+      const listToUse = aktifList.length > 0 ? aktifList : appState.masterPelanggan;
+
+      sel.innerHTML = `<option value="">-- Pilih Nama Pelanggan --</option>` +
+        listToUse.map(m => {
+          const isSel = String(m.ID_Pelanggan) === String(selectedId) ? "selected" : "";
+          return `<option value="${escapeHtml(m.ID_Pelanggan)}" ${isSel}>${escapeHtml(m.Nama_Pelanggan)} (${escapeHtml(m.No_Registrasi)} • Meter: ${Number(m.Meter_Terakhir) || 0} m³)</option>`;
+        }).join("");
+    }
+
+    function onSelectMasterForTagihan() {
+      const id = document.getElementById("plgSelectMaster").value;
+      const found = appState.masterPelanggan.find(m => String(m.ID_Pelanggan) === String(id));
+      if (!found) {
+        document.getElementById("plgMasterId").value = "";
+        return;
+      }
+      document.getElementById("plgMasterId").value = found.ID_Pelanggan;
+      document.getElementById("plgNama").value = found.Nama_Pelanggan || "";
+      document.getElementById("plgAlamat").value = found.No_Registrasi || "";
+      const lastM = Number(found.Meter_Terakhir) || 0;
+      document.getElementById("plgMeterAwal").value = lastM;
+      document.getElementById("plgMeterAkhir").value = lastM;
+      hitungPreviewTagihan();
+      setTimeout(() => document.getElementById("plgMeterAkhir").focus(), 60);
+    }
+
+    function openPelangganModal(data = null) {
+      const defTarif = appState.publicInfo && appState.publicInfo.tarifPerM3 !== undefined ? appState.publicInfo.tarifPerM3 : 3000;
+      const defBeban = appState.publicInfo && appState.publicInfo.bebanPerBulan !== undefined ? appState.publicInfo.bebanPerBulan : 5000;
+
+      document.getElementById("modalPelangganTitle").textContent = data ? "Edit Tagihan Air" : "Input Tagihan Air Baru";
+      document.getElementById("plgId").value = data ? data.ID : "";
+      document.getElementById("plgMasterId").value = data ? (data.ID_Pelanggan || "") : "";
+
+      const selectGroup = document.getElementById("plgSelectGroup");
+      if (data) {
+        selectGroup.style.display = "none";
+      } else {
+        selectGroup.style.display = "block";
+        populateMasterSelectDropdown("");
+      }
+
+      document.getElementById("plgNama").value = data ? data.Nama_Pelanggan : "";
+      document.getElementById("plgAlamat").value = data ? data.Alamat_RT : "";
+      document.getElementById("plgPeriode").value = data ? data.Periode : "Desember 2026";
+      document.getElementById("plgMeterAwal").value = data ? data.Meter_Awal : 0;
+      document.getElementById("plgMeterAkhir").value = data ? data.Meter_Akhir : 0;
+      document.getElementById("plgTarif").value = data ? data.Tarif_Per_M3 : defTarif;
+      document.getElementById("plgBeban").value = data ? data.Biaya_Beban : defBeban;
+      document.getElementById("plgStatus").value = data ? data.Status_Bayar : "Belum Lunas";
+      document.getElementById("plgTglBayar").value = data && data.Tanggal_Bayar ? data.Tanggal_Bayar : (data && data.Status_Bayar === "Lunas" ? todayStr() : "");
+      hitungPreviewTagihan();
+      openModal("modalPelanggan");
+    }
+
+    function syncBayarDateInput() {
+      const status = document.getElementById("plgStatus").value;
+      const tglInput = document.getElementById("plgTglBayar");
+      if (status === "Lunas" && !tglInput.value) {
+        tglInput.value = todayStr();
+      }
+    }
+
+    function hitungPreviewTagihan() {
+      const awal = Number(document.getElementById("plgMeterAwal").value) || 0;
+      const akhir = Number(document.getElementById("plgMeterAkhir").value) || 0;
+      const tarif = Number(document.getElementById("plgTarif").value) || 0;
+      const beban = Number(document.getElementById("plgBeban").value) || 0;
+      const pakai = Math.max(0, akhir - awal);
+      const total = (pakai * tarif) + beban;
+      document.getElementById("prevPemakaian").textContent = pakai + " m³";
+      document.getElementById("prevTotalTagihan").textContent = formatRp(total);
+    }
+
+    function submitPelanggan(e) {
+      e.preventDefault();
+      const mAwal = Number(document.getElementById("plgMeterAwal").value) || 0;
+      const mAkhir = Number(document.getElementById("plgMeterAkhir").value) || 0;
+      const tarif = Number(document.getElementById("plgTarif").value) || 0;
+      const beban = Number(document.getElementById("plgBeban").value) || 0;
+      const pemakaian = Math.max(0, mAkhir - mAwal);
+      const total = (pemakaian * tarif) + beban;
+      const statusBayar = document.getElementById("plgStatus").value;
+      const tglBayar = document.getElementById("plgTglBayar").value || (statusBayar === "Lunas" ? todayStr() : "");
+
+      const payload = {
+        ID: document.getElementById("plgId").value,
+        ID_Pelanggan: document.getElementById("plgMasterId").value,
+        Nama_Pelanggan: document.getElementById("plgNama").value,
+        Alamat_RT: document.getElementById("plgAlamat").value,
+        No_HP: "-",
+        Periode: document.getElementById("plgPeriode").value,
+        Meter_Awal: mAwal,
+        Meter_Akhir: mAkhir,
+        Tarif_Per_M3: tarif,
+        Biaya_Beban: beban,
+        Status_Bayar: statusBayar,
+        Tanggal_Bayar: tglBayar
+      };
+
+      // Optimistic UI update
+      const optimisticItem = {
+        ...payload,
+        ID: payload.ID || ("TMP-" + Date.now()),
+        Pemakaian_M3: pemakaian,
+        Total_Tagihan: total
+      };
+      if (payload.ID) {
+        const idx = appState.pelanggan.findIndex(p => String(p.ID) === String(payload.ID));
+        if (idx > -1) appState.pelanggan[idx] = optimisticItem;
+      } else {
+        appState.pelanggan.push(optimisticItem);
+      }
+      renderAll();
+      closeModal("modalPelanggan");
+      setLoading(true);
+      showToast("Menyinkronkan tagihan ke Google Sheets...");
+
+      callServerApi("savePelanggan", { password: adminSecret, payload })
+        .then(res => {
+          appState = res;
+          saveLocalStateCache(appState);
+          renderAll();
+          setLoading(false);
+          showToast("Tagihan & meter terakhir tersinkronisasi");
+        })
+        .catch(err => {
+          setLoading(false);
+          loadData(true);
+          showToast(err.message);
+        });
+    }
+
+    function lunasiCepat(p) {
+      const tgl = todayStr();
+      openConfirmModal(
+        "Konfirmasi Pelunasan Tagihan",
+        `Tandai tagihan ${p.Nama_Pelanggan} (${formatRp(p.Total_Tagihan)}) sebagai LUNAS pada tanggal ${tgl} dan catat ke Buku Kas?`,
+        () => {
+          const payload = { ...p, Status_Bayar: "Lunas", Tanggal_Bayar: p.Tanggal_Bayar || tgl };
+          const idx = appState.pelanggan.findIndex(item => String(item.ID) === String(p.ID));
+          if (idx > -1) appState.pelanggan[idx] = payload;
+          renderAll();
+          setLoading(true);
+          showToast("Memproses pelunasan ke Google Sheets...");
+
+          callServerApi("savePelanggan", { password: adminSecret, payload })
+            .then(res => {
+              appState = res;
+              saveLocalStateCache(appState);
+              renderAll();
+              setLoading(false);
+              showToast("Tagihan lunas & masuk ke Buku Kas");
+            })
+            .catch(err => {
+              setLoading(false);
+              loadData(true);
+              showToast(err.message);
+            });
+        },
+        false
+      );
+    }
+
+    function hapusPelanggan(id) {
+      openConfirmModal(
+        "Hapus Data Tagihan",
+        "Hapus data tagihan ini? Jika sudah lunas, catatan pemasukan di Buku Kas juga akan ikut dihapus.",
+        () => {
+          appState.pelanggan = appState.pelanggan.filter(p => String(p.ID) !== String(id));
+          renderAll();
+          setLoading(true);
+          callServerApi("deletePelanggan", { password: adminSecret, id })
+            .then(res => {
+              appState = res;
+              saveLocalStateCache(appState);
+              renderAll();
+              setLoading(false);
+              showToast("Data tagihan dihapus");
+            })
+            .catch(err => {
+              setLoading(false);
+              loadData(true);
+              showToast(err.message);
+            });
+        },
+        true
+      );
+    }
+
+    /* ================= SISTEM CETAK STRUK SATUAN & MASSAL (KHUSUS MODE ADMIN) ================= */
+    function buildStrukInnerHtml(p, customCfg = null) {
+      const cfg = customCfg || strukConfig || loadStrukConfig();
+      const title = cfg.headerTitle || "Unit Pengelola Air Bersih Pemuda";
+      const subtitle = cfg.subHeader || "";
+      const docTitle = cfg.docTitle || "BUKTI TAGIHAN PEMAKAIAN AIR";
+      const footerLines = (cfg.footerText || "").split("\n").map(line => escapeHtml(line)).join("<br>");
+      const pemakaianRp = (Number(p.Pemakaian_M3) || 0) * (Number(p.Tarif_Per_M3) || 0);
+
+      return `
+        <div style="text-align:center; border-bottom:1px dashed #64748b; padding-bottom:8px; margin-bottom:10px;">
+          <strong style="font-size:14px; text-transform:uppercase;">${escapeHtml(title)}</strong><br>
+          ${(cfg.showSubHeader && subtitle) ? `<span style="font-size:11px;">${escapeHtml(subtitle)}</span><br>` : ""}
+          <span style="font-size:11px;">${escapeHtml(docTitle)}</span>
+        </div>
+        <div class="struk-row"><span>Pelanggan</span><strong>${escapeHtml(p.Nama_Pelanggan)}</strong></div>
+        ${cfg.showNoReg ? `<div class="struk-row"><span>No. Reg</span><span>${escapeHtml(p.Alamat_RT || "-")}</span></div>` : ""}
+        <div class="struk-row"><span>Periode</span><span>${escapeHtml(p.Periode)}</span></div>
+        ${cfg.showStatus ? `
+          <div class="struk-row"><span>Status</span><strong>${escapeHtml(p.Status_Bayar || "-")}</strong></div>
+          ${p.Tanggal_Bayar ? `<div class="struk-row"><span>Tgl Bayar</span><span>${escapeHtml(p.Tanggal_Bayar)}</span></div>` : ""}
+        ` : ""}
+        <hr style="border:none; border-top:1px dashed #64748b; margin:8px 0;">
+        ${cfg.showMeterDetail ? `
+          <div class="struk-row"><span>Meter Awal</span><span class="num">${p.Meter_Awal} m³</span></div>
+          <div class="struk-row"><span>Meter Akhir</span><span class="num">${p.Meter_Akhir} m³</span></div>
+        ` : ""}
+        <div class="struk-row"><span>Pemakaian</span><span class="num">${p.Pemakaian_M3} m³</span></div>
+        <div class="struk-row"><span>Tarif Air (${p.Pemakaian_M3}×${formatRp(p.Tarif_Per_M3)})</span><span class="num">${formatRp(pemakaianRp)}</span></div>
+        <div class="struk-row"><span>Beban Bulanan</span><span class="num">${formatRp(p.Biaya_Beban)}</span></div>
+        <hr style="border:none; border-top:1px dashed #64748b; margin:8px 0;">
+        <div class="struk-row" style="font-size:15px;"><strong>TOTAL TAGIHAN</strong><strong class="num">${formatRp(p.Total_Tagihan)}</strong></div>
+        ${footerLines ? `
+          <div style="text-align:center; border-top:1px dashed #64748b; margin-top:10px; padding-top:8px; font-size:12px;">
+            ${footerLines}
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function buildPlainStrukText(p, customCfg = null) {
+      const cfg = customCfg || strukConfig || loadStrukConfig();
+      const title = cfg.headerTitle || "Unit Pengelola Air Bersih Pemuda";
+      const docTitle = cfg.docTitle || "BUKTI TAGIHAN PEMAKAIAN AIR";
+      const pemakaianRp = (Number(p.Pemakaian_M3) || 0) * (Number(p.Tarif_Per_M3) || 0);
+
+      const lines = [title.toUpperCase()];
+      if (cfg.showSubHeader && cfg.subHeader) {
+        lines.push(cfg.subHeader);
+      }
+      lines.push(docTitle);
+      lines.push("--------------------------------");
+      lines.push(`Pelanggan  : ${p.Nama_Pelanggan}`);
+      if (cfg.showNoReg) {
+        lines.push(`No. Reg    : ${p.Alamat_RT || "-"}`);
+      }
+      lines.push(`Periode    : ${p.Periode}`);
+      if (cfg.showStatus) {
+        lines.push(`Status     : ${p.Status_Bayar || "-"}`);
+        if (p.Tanggal_Bayar) {
+          lines.push(`Tgl Bayar  : ${p.Tanggal_Bayar}`);
+        }
+      }
+      lines.push("--------------------------------");
+      if (cfg.showMeterDetail) {
+        lines.push(`Meter Awal : ${p.Meter_Awal} m3`);
+        lines.push(`Meter Akhir: ${p.Meter_Akhir} m3`);
+      }
+      lines.push(`Pemakaian  : ${p.Pemakaian_M3} m3`);
+      lines.push(`Tarif Air  : ${formatRp(pemakaianRp)}`);
+      lines.push(`Beban Bln  : ${formatRp(p.Biaya_Beban)}`);
+      lines.push("--------------------------------");
+      lines.push(`TOTAL      : ${formatRp(p.Total_Tagihan)}`);
+      if (cfg.footerText) {
+        lines.push("--------------------------------");
+        lines.push(cfg.footerText);
+      }
+      return lines.join("\n");
+    }
+
+    function openStandalonePrintWindow(list) {
+      const pagesHtml = list.map((p, idx) => {
+        const isLast = idx === list.length - 1;
+        return `<div class="receipt-page" style="${isLast ? '' : 'page-break-after: always; break-after: page;'}">${buildStrukInnerHtml(p)}</div>`;
+      }).join("");
+
+      const printWin = window.open("", "_blank");
+      if (!printWin) {
+        showToast("Popup diblokir browser. Izinkan popup atau gunakan tombol RawBT / Salin Teks.");
+        return;
+      }
+
+      printWin.document.open();
+      printWin.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak Struk Tagihan Air (${list.length} Lembar)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Courier New", Courier, monospace;
+      background: #f1f5f9;
+      color: #000000;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .toolbar-print {
+      max-width: 340px;
+      margin: 0 auto 16px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .btn-p {
+      flex: 1;
+      padding: 10px 14px;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #0369a1;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn-c {
+      padding: 10px 14px;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .receipt-page {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 18px;
+      background: #ffffff;
+      padding: 16px;
+      border: 1px dashed #94a3b8;
+    }
+    .struk-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media print {
+      @page { margin: 4mm; }
+      body { background: #ffffff; padding: 0; }
+      .toolbar-print { display: none !important; }
+      .receipt-page {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 4mm 2mm;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar-print">
+    <button class="btn-p" onclick="window.print()">Cetak Sekarang (${list.length} Lembar)</button>
+    <button class="btn-c" onclick="window.close()">Tutup</button>
+  </div>
+  ${pagesHtml}
+  <script>
+    window.onload = function() {
+      setTimeout(function() { window.print(); }, 250);
+    };
+  <\/script>
+</body>
+</html>`);
+      printWin.document.close();
+    }
+
+    function lihatStruk(p) {
+      if (!isAdmin) return;
+      activeStrukData = p;
+      document.getElementById("strukContent").innerHTML = buildStrukInnerHtml(p);
+      openModal("modalStruk");
+    }
+
+    function cetakStrukPonsel() {
+      if (!isAdmin || !activeStrukData) return;
+      openStandalonePrintWindow([activeStrukData]);
+    }
+
+    function cetakViaRawBT() {
+      if (!isAdmin || !activeStrukData) return;
+      const text = buildPlainStrukText(activeStrukData) + "\n\n\n";
+      window.location.href = "rawbt:" + encodeURIComponent(text);
+      showToast("Mengirim struk ke aplikasi printer thermal (RawBT)...");
+    }
+
+    function salinTeksStruk() {
+      if (!isAdmin || !activeStrukData) return;
+      const text = buildPlainStrukText(activeStrukData);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast("Teks struk berhasil disalin"))
+          .catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Teks struk berhasil disalin");
+      } catch (e) {
+        showToast("Gagal menyalin teks struk");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function kirimStrukWhatsApp() {
+      if (!isAdmin || !activeStrukData) return;
+      const text = buildPlainStrukText(activeStrukData);
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+
+    /* PRINT MASSAL (1 LEMBAR PER PELANGGAN) */
+    function openBulkPrintModal() {
+      if (!isAdmin) return;
+      const periodeSet = new Set();
+      appState.pelanggan.forEach(p => {
+        if (p.Periode) periodeSet.add(String(p.Periode));
+      });
+      const selPeriode = document.getElementById("bulkPeriodeSelect");
+      const currentVal = selPeriode.value;
+      selPeriode.innerHTML = `<option value="ALL">Semua Periode</option>` +
+        Array.from(periodeSet).reverse().map(per => `<option value="${escapeHtml(per)}">${escapeHtml(per)}</option>`).join("");
+      if (Array.from(periodeSet).includes(currentVal)) {
+        selPeriode.value = currentVal;
+      }
+      updateBulkPrintPreviewCount();
+      openModal("modalBulkPrint");
+    }
+
+    function getBulkPrintTargetList() {
+      const periodeFilter = document.getElementById("bulkPeriodeSelect").value;
+      const statusFilter = document.getElementById("bulkStatusSelect").value;
+      return appState.pelanggan.filter(p => {
+        const matchPeriode = periodeFilter === "ALL" || String(p.Periode) === periodeFilter;
+        const matchStatus = statusFilter === "ALL" || String(p.Status_Bayar) === statusFilter;
+        return matchPeriode && matchStatus;
+      });
+    }
+
+    function updateBulkPrintPreviewCount() {
+      const list = getBulkPrintTargetList();
+      document.getElementById("bulkCountBox").innerHTML =
+        `Total struk siap dicetak: <strong>${list.length} lembar</strong> (1 lembar per pelanggan)`;
+    }
+
+    function executeBulkPrintWindow() {
+      if (!isAdmin) return;
+      const list = getBulkPrintTargetList();
+      if (list.length === 0) {
+        showToast("Tidak ada struk yang sesuai filter");
+        return;
+      }
+      closeModal("modalBulkPrint");
+      openStandalonePrintWindow(list);
+    }
+
+    function executeBulkRawBT() {
+      if (!isAdmin) return;
+      const list = getBulkPrintTargetList();
+      if (list.length === 0) {
+        showToast("Tidak ada struk untuk dicetak");
+        return;
+      }
+      const combined = list.map(p => buildPlainStrukText(p) + "\n\n\n\x0C").join("");
+      window.location.href = "rawbt:" + encodeURIComponent(combined);
+      showToast(`Mengirim ${list.length} struk ke printer thermal (RawBT)...`);
+    }
+
+    function copyAllBulkStrukText() {
+      if (!isAdmin) return;
+      const list = getBulkPrintTargetList();
+      if (list.length === 0) {
+        showToast("Tidak ada struk untuk disalin");
+        return;
+      }
+      const combined = list.map(p => buildPlainStrukText(p)).join("\n\n================================\n\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(combined)
+          .then(() => showToast(`${list.length} teks struk berhasil disalin`))
+          .catch(() => fallbackCopyText(combined));
+      } else {
+        fallbackCopyText(combined);
+      }
+    }
+
+    /* ================= BUKU KAS OPERASIONAL ================= */
+    function isWaterPaymentKasItem(k) {
+      const ref = String(k.Ref_ID || "");
+      const kat = String(k.Kategori || "").toLowerCase();
+      return ref.startsWith("TAGIHAN-") || (k.Jenis === "Pemasukan" && kat === "pembayaran air");
+    }
+
+    function getConsolidatedKasEntries() {
+      const waterItems = [];
+      const otherItems = [];
+
+      appState.kas.forEach(k => {
+        if (isWaterPaymentKasItem(k)) {
+          waterItems.push(k);
+        } else {
+          otherItems.push({ ...k, isCombinedWater: false });
+        }
+      });
+
+      const merged = [...otherItems];
+      if (waterItems.length > 0) {
+        let totalAir = 0;
+        let latestDate = "";
+        waterItems.forEach(w => {
+          totalAir += Number(w.Nominal) || 0;
+          const tgl = String(w.Tanggal || "");
+          if (tgl && (!latestDate || tgl > latestDate)) {
+            latestDate = tgl;
+          }
+        });
+
+        merged.push({
+          ID: "KAS-GABUNGAN-AIR",
+          Tanggal: latestDate || todayStr(),
+          Jenis: "Pemasukan",
+          Kategori: "Pembayaran Air",
+          Keterangan: `Total Gabungan Pembayaran Air (${waterItems.length} Transaksi Pelanggan Lunas)`,
+          Nominal: totalAir,
+          Ref_ID: "GABUNGAN-AIR",
+          isCombinedWater: true,
+          waterCount: waterItems.length
+        });
+      }
+
+      merged.sort((a, b) => String(a.Tanggal || "").localeCompare(String(b.Tanggal || "")));
+      return merged;
+    }
+
+    function openDetailKasAirModal() {
+      const lunasList = appState.pelanggan.filter(p => p.Status_Bayar === "Lunas");
+      const waterKasList = appState.kas.filter(k => isWaterPaymentKasItem(k));
+      const tbody = document.getElementById("tbodyDetailKasAir");
+      const summaryBox = document.getElementById("detailKasAirSummary");
+
+      let totalNominal = 0;
+      if (lunasList.length > 0) {
+        lunasList.forEach(p => { totalNominal += Number(p.Total_Tagihan) || 0; });
+        summaryBox.innerHTML = `Total Pelanggan Sudah Bayar: <strong>${lunasList.length} Pelanggan</strong> • Total Pemasukan: <strong style="color: var(--success);">${formatRp(totalNominal)}</strong>`;
+
+        tbody.innerHTML = lunasList.slice().reverse().map((p, idx) => `
+          <tr>
+            <td data-label="No" class="num"><div class="cell-val">${idx + 1}</div></td>
+            <td data-label="Pelanggan & No. Reg">
+              <div class="cell-val">
+                <strong>${escapeHtml(p.Nama_Pelanggan)}</strong><br>
+                <span style="font-size:12px; color:var(--text-secondary);">No. Reg: ${escapeHtml(p.Alamat_RT || "-")}</span>
+              </div>
+            </td>
+            <td data-label="Periode"><div class="cell-val"><span class="badge badge-info">${escapeHtml(p.Periode)}</span></div></td>
+            <td data-label="Tgl Bayar" class="num"><div class="cell-val">${p.Tanggal_Bayar ? escapeHtml(p.Tanggal_Bayar) : "-"}</div></td>
+            <td data-label="Nominal" class="num" style="font-weight:700; color:var(--success);"><div class="cell-val">${formatRp(p.Total_Tagihan)}</div></td>
+          </tr>
+        `).join("");
+      } else if (waterKasList.length > 0) {
+        waterKasList.forEach(k => { totalNominal += Number(k.Nominal) || 0; });
+        summaryBox.innerHTML = `Total Transaksi Pembayaran Air: <strong>${waterKasList.length} Transaksi</strong> • Total Pemasukan: <strong style="color: var(--success);">${formatRp(totalNominal)}</strong>`;
+
+        tbody.innerHTML = waterKasList.slice().reverse().map((k, idx) => `
+          <tr>
+            <td data-label="No" class="num"><div class="cell-val">${idx + 1}</div></td>
+            <td data-label="Keterangan" colspan="2"><div class="cell-val">${escapeHtml(k.Keterangan)}</div></td>
+            <td data-label="Tanggal" class="num"><div class="cell-val">${escapeHtml(k.Tanggal || "-")}</div></td>
+            <td data-label="Nominal" class="num" style="font-weight:700; color:var(--success);"><div class="cell-val">${formatRp(k.Nominal)}</div></td>
+          </tr>
+        `).join("");
+      } else {
+        summaryBox.innerHTML = `Belum ada pelanggan yang melakukan pembayaran tagihan air.`;
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada data pembayaran air.</td></tr>`;
+      }
+
+      openModal("modalDetailKasAir");
+    }
+
+    function renderKas() {
+      const q = document.getElementById("searchKas").value.toLowerCase();
+      const jenisFilter = document.getElementById("filterJenisKas").value;
+      const tbody = document.getElementById("tbodyKas");
+
+      const consolidated = getConsolidatedKasEntries();
+      let running = 0;
+      const withBalance = consolidated.map(k => {
+        const nom = Number(k.Nominal) || 0;
+        if (k.Jenis === "Pemasukan") running += nom;
+        else running -= nom;
+        return { ...k, saldoBerjalan: running };
+      });
+
+      const filtered = withBalance.filter(k => {
+        const matchText = (String(k.Keterangan || "") + " " + String(k.Kategori || "")).toLowerCase().includes(q);
+        const matchJenis = jenisFilter === "ALL" || k.Jenis === jenisFilter;
+        return matchText && matchJenis;
+      });
+
+      const colSpan = isAdmin ? 7 : 6;
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="empty-state">Belum ada catatan transaksi kas.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice().reverse().map(k => {
+        const isMasuk = k.Jenis === "Pemasukan";
+        const isAuto = k.Ref_ID && k.Ref_ID !== "MANUAL";
+        const isCombinedWater = Boolean(k.isCombinedWater);
+        return `
+          <tr>
+            <td data-label="Tanggal" class="num" style="white-space:nowrap;"><div class="cell-val">${escapeHtml(k.Tanggal)}</div></td>
+            <td data-label="Jenis"><div class="cell-val"><span class="badge ${isMasuk ? 'badge-success' : 'badge-danger'}">${escapeHtml(k.Jenis)}</span></div></td>
+            <td data-label="Kategori"><div class="cell-val"><strong>${escapeHtml(k.Kategori)}</strong></div></td>
+            <td data-label="Keterangan">
+              <div class="cell-val">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px;">
+                  <span>${escapeHtml(k.Keterangan)}</span>
+                  ${isCombinedWater
+                    ? `<button type="button" class="btn btn-outline btn-sm" onclick="openDetailKasAirModal()">Detail (${k.waterCount})</button>`
+                    : (isAuto ? `<span class="badge badge-info" style="font-size:11px;">Sinkron Otomatis</span>` : '')}
+                </div>
+              </div>
+            </td>
+            <td data-label="Nominal" class="num" style="font-weight:700; color:${isMasuk ? 'var(--success)' : 'var(--danger)'};">
+              <div class="cell-val">${isMasuk ? '+' : '-'} ${formatRp(k.Nominal)}</div>
+            </td>
+            <td data-label="Saldo Berjalan" class="num" style="font-weight:700;"><div class="cell-val">${formatRp(k.saldoBerjalan)}</div></td>
+            <td data-label="Aksi" class="admin-only-cell">
+              <div class="cell-val">
+                ${!isAuto ? `
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-outline btn-sm" onclick='openKasModal(${JSON.stringify(k).replace(/'/g, "&#39;")})'>Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="hapusKas('${k.ID}')">Hapus</button>
+                  </div>
+                ` : `<span style="font-size:12px; color:var(--text-secondary);">Terkunci</span>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openKasModal(data = null) {
+      document.getElementById("modalKasTitle").textContent = data ? "Edit Transaksi Kas" : "Catat Transaksi Kas";
+      document.getElementById("kasId").value = data ? data.ID : "";
+      document.getElementById("kasTanggal").value = data ? data.Tanggal : todayStr();
+      document.getElementById("kasJenis").value = data ? data.Jenis : "Pengeluaran";
+      document.getElementById("kasKategori").value = data ? data.Kategori : "";
+      document.getElementById("kasKeterangan").value = data ? data.Keterangan : "";
+      document.getElementById("kasNominal").value = data ? data.Nominal : "";
+      openModal("modalKas");
+    }
+
+    function submitKas(e) {
+      e.preventDefault();
+      const payload = {
+        ID: document.getElementById("kasId").value,
+        Tanggal: document.getElementById("kasTanggal").value,
+        Jenis: document.getElementById("kasJenis").value,
+        Kategori: document.getElementById("kasKategori").value,
+        Keterangan: document.getElementById("kasKeterangan").value,
+        Nominal: Number(document.getElementById("kasNominal").value) || 0
+      };
+
+      if (payload.ID) {
+        const idx = appState.kas.findIndex(k => String(k.ID) === String(payload.ID));
+        if (idx > -1) appState.kas[idx] = { ...appState.kas[idx], ...payload };
+      } else {
+        appState.kas.push({ ...payload, ID: "TMP-" + Date.now(), Ref_ID: "MANUAL" });
+      }
+      renderAll();
+      closeModal("modalKas");
+      setLoading(true);
+      showToast("Menyimpan transaksi kas...");
+
+      callServerApi("saveKas", { password: adminSecret, payload })
+        .then(res => {
+          appState = res;
+          saveLocalStateCache(appState);
+          renderAll();
+          setLoading(false);
+          showToast("Transaksi kas tersinkronisasi");
+        })
+        .catch(err => {
+          setLoading(false);
+          loadData(true);
+          showToast(err.message);
+        });
+    }
+
+    function hapusKas(id) {
+      openConfirmModal(
+        "Hapus Transaksi Kas",
+        "Hapus catatan transaksi kas ini secara permanen?",
+        () => {
+          appState.kas = appState.kas.filter(k => String(k.ID) !== String(id));
+          renderAll();
+          setLoading(true);
+          callServerApi("deleteKas", { password: adminSecret, id })
+            .then(res => {
+              appState = res;
+              saveLocalStateCache(appState);
+              renderAll();
+              setLoading(false);
+              showToast("Transaksi dihapus");
+            })
+            .catch(err => {
+              setLoading(false);
+              loadData(true);
+              showToast(err.message);
+            });
+        },
+        true
+      );
+    }
+
+    /* ================= TANGGUNGAN & CICILAN UNIT ================= */
+    function renderCicilan() {
+      const container = document.getElementById("loanCardsContainer");
+      const tbodyAng = document.getElementById("tbodyAngsuran");
+
+      if (appState.pinjaman.length === 0) {
+        container.innerHTML = `<div class="card-box empty-state" style="grid-column: 1/-1;">Tidak ada tanggungan atau pinjaman dana operasional unit.</div>`;
+      } else {
+        container.innerHTML = appState.pinjaman.slice().reverse().map(pj => {
+          const totalKewajiban = Number(pj.Total_Kewajiban) || 1;
+          const terbayar = Number(pj.Total_Terbayar) || 0;
+          const sisa = Number(pj.Sisa_Tanggungan) || 0;
+          const pct = Math.min(100, Math.round((terbayar / totalKewajiban) * 100));
+          const isLunas = pj.Status === "Lunas" || sisa <= 0;
+
+          return `
+            <div class="loan-card">
+              <div class="loan-header">
+                <div>
+                  <div class="loan-title">${escapeHtml(pj.Keperluan_Operasional)}</div>
+                  <div class="loan-sub">Sumber: <strong>${escapeHtml(pj.Sumber_Dana)}</strong> • Cair: ${pj.Tanggal_Pencairan}</div>
+                </div>
+                <span class="badge ${isLunas ? 'badge-success' : 'badge-warning'}">${isLunas ? 'Lunas' : 'Berjalan'}</span>
+              </div>
+
+              <div class="loan-detail-grid num">
+                <div class="loan-detail-item">
+                  <span>Pokok Pinjaman (Masuk Kas)</span>
+                  <strong>${formatRp(pj.Pokok_Pinjaman)}</strong>
+                </div>
+                <div class="loan-detail-item">
+                  <span>Bunga / Margin Total</span>
+                  <strong>${formatRp(pj.Bunga_Total)}</strong>
+                </div>
+                <div class="loan-detail-item">
+                  <span>Total Kewajiban (Pokok + Bunga)</span>
+                  <strong style="color:var(--primary);">${formatRp(pj.Total_Kewajiban)}</strong>
+                </div>
+                <div class="loan-detail-item">
+                  <span>Estimasi Cicilan (${pj.Tenor_Bulan} Bln)</span>
+                  <strong>${formatRp(pj.Cicilan_Per_Bulan)} / bln</strong>
+                </div>
+                <div class="loan-detail-item">
+                  <span>Sudah Dibayarkan</span>
+                  <strong style="color:var(--success);">${formatRp(terbayar)}</strong>
+                </div>
+                <div class="loan-detail-item">
+                  <span>Sisa Tanggungan</span>
+                  <strong style="color:var(--danger);">${formatRp(sisa)}</strong>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px; color:var(--text-secondary);">
+                  <span>Progres Pelunasan</span>
+                  <strong class="num" style="color:var(--text-primary);">${pct}%</strong>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width:${pct}%;"></div>
+                </div>
+              </div>
+
+              ${isAdmin ? `
+                <div style="display:flex; gap:8px; margin-top:4px;">
+                  ${!isLunas ? `<button class="btn btn-success btn-sm" style="flex:1;" onclick='openAngsuranModal(${JSON.stringify(pj).replace(/'/g, "&#39;")})'>+ Bayar Cicilan</button>` : ''}
+                  <button class="btn btn-danger btn-sm" onclick="hapusPinjaman('${pj.ID}')">Hapus</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (appState.angsuran.length === 0) {
+        tbodyAng.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada riwayat pembayaran cicilan unit.</td></tr>`;
+      } else {
+        const pinjamanMap = {};
+        appState.pinjaman.forEach(p => { pinjamanMap[p.ID] = p; });
+
+        tbodyAng.innerHTML = appState.angsuran.slice().reverse().map(a => {
+          const parent = pinjamanMap[a.ID_Pinjaman];
+          const labelPinjaman = parent ? `${parent.Sumber_Dana} - ${parent.Keperluan_Operasional}` : a.ID_Pinjaman;
+          return `
+            <tr>
+              <td data-label="Tanggal Bayar" class="num"><div class="cell-val">${escapeHtml(a.Tanggal_Bayar)}</div></td>
+              <td data-label="Sumber Pinjaman"><div class="cell-val"><strong>${escapeHtml(labelPinjaman)}</strong></div></td>
+              <td data-label="Angsuran Ke"><div class="cell-val"><span class="badge badge-info">Angsuran ke-${a.Angsuran_Ke}</span></div></td>
+              <td data-label="Nominal Dibayar" class="num" style="font-weight:700; color:var(--danger);"><div class="cell-val">- ${formatRp(a.Nominal_Bayar)}</div></td>
+              <td data-label="Keterangan"><div class="cell-val">${escapeHtml(a.Keterangan)}</div></td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    function openPinjamanModal() {
+      document.getElementById("pjmTanggal").value = todayStr();
+      document.getElementById("pjmSumber").value = "";
+      document.getElementById("pjmKeperluan").value = "";
+      document.getElementById("pjmPokok").value = "";
+      document.getElementById("pjmBunga").value = 0;
+      document.getElementById("pjmTenor").value = 6;
+      hitungPreviewPinjaman();
+      openModal("modalPinjaman");
+    }
+
+    function hitungPreviewPinjaman() {
+      const pokok = Number(document.getElementById("pjmPokok").value) || 0;
+      const bunga = Number(document.getElementById("pjmBunga").value) || 0;
+      const tenor = Math.max(1, Number(document.getElementById("pjmTenor").value) || 1);
+      const total = pokok + bunga;
+      const cicilan = Math.ceil(total / tenor);
+
+      document.getElementById("prevTotalKewajiban").textContent = formatRp(total);
+      document.getElementById("prevCicilanBulan").textContent = formatRp(cicilan) + " / bln";
+      document.getElementById("prevPokokKas").textContent = formatRp(pokok);
+    }
+
+    function submitPinjaman(e) {
+      e.preventDefault();
+      const payload = {
+        Tanggal_Pencairan: document.getElementById("pjmTanggal").value,
+        Sumber_Dana: document.getElementById("pjmSumber").value,
+        Keperluan_Operasional: document.getElementById("pjmKeperluan").value,
+        Pokok_Pinjaman: document.getElementById("pjmPokok").value,
+        Bunga_Total: document.getElementById("pjmBunga").value,
+        Tenor_Bulan: document.getElementById("pjmTenor").value
+      };
+
+      closeModal("modalPinjaman");
+      setLoading(true);
+      showToast("Mencairkan pinjaman ke Google Sheets...");
+      callServerApi("savePinjaman", { password: adminSecret, payload })
+        .then(res => {
+          appState = res;
+          saveLocalStateCache(appState);
+          renderAll();
+          setLoading(false);
+          showToast("Pinjaman dicairkan & otomatis masuk Buku Kas");
+        })
+        .catch(err => {
+          setLoading(false);
+          showToast(err.message);
+        });
+    }
+
+    function openAngsuranModal(pj) {
+      document.getElementById("angPinjamanId").value = pj.ID;
+      document.getElementById("angTanggal").value = todayStr();
+      const saranBayar = Math.min(Number(pj.Sisa_Tanggungan), Number(pj.Cicilan_Per_Bulan));
+      document.getElementById("angNominal").value = saranBayar;
+      document.getElementById("angKeterangan").value = "";
+      document.getElementById("angInfoBox").innerHTML = `
+        <strong>${escapeHtml(pj.Keperluan_Operasional)}</strong> (${escapeHtml(pj.Sumber_Dana)})<br>
+        Sisa Tanggungan: <strong style="color:var(--danger);">${formatRp(pj.Sisa_Tanggungan)}</strong> • Cicilan Normal: <strong>${formatRp(pj.Cicilan_Per_Bulan)}</strong>
+      `;
+      openModal("modalAngsuran");
+    }
+
+    function submitAngsuran(e) {
+      e.preventDefault();
+      const payload = {
+        ID_Pinjaman: document.getElementById("angPinjamanId").value,
+        Tanggal_Bayar: document.getElementById("angTanggal").value,
+        Nominal_Bayar: document.getElementById("angNominal").value,
+        Keterangan: document.getElementById("angKeterangan").value
+      };
+
+      closeModal("modalAngsuran");
+      setLoading(true);
+      showToast("Mencatat pembayaran cicilan...");
+      callServerApi("bayarAngsuran", { password: adminSecret, payload })
+        .then(res => {
+          appState = res;
+          saveLocalStateCache(appState);
+          renderAll();
+          setLoading(false);
+          showToast("Cicilan dibayar & tercatat di Buku Kas");
+        })
+        .catch(err => {
+          setLoading(false);
+          showToast(err.message);
+        });
+    }
+
+    function hapusPinjaman(id) {
+      openConfirmModal(
+        "Hapus Data Pinjaman",
+        "Hapus data pinjaman ini beserta seluruh riwayat pencairan dan angsurannya di Buku Kas?",
+        () => {
+          appState.pinjaman = appState.pinjaman.filter(p => String(p.ID) !== String(id));
+          renderAll();
+          setLoading(true);
+          callServerApi("deletePinjaman", { password: adminSecret, idPinjaman: id })
+            .then(res => {
+              appState = res;
+              saveLocalStateCache(appState);
+              renderAll();
+              setLoading(false);
+              showToast("Data pinjaman & sinkronisasi kas dihapus");
+            })
+            .catch(err => {
+              setLoading(false);
+              loadData(true);
+              showToast(err.message);
+            });
+        },
+        true
+      );
+    }
+
+    /* ================= PENGATURAN INFORMASI UMUM & ADMIN ================= */
+    function submitPublicInfo(e) {
+      e.preventDefault();
+      const payload = {
+        appTitle: document.getElementById("setAppTitle").value,
+        appSubtitle: document.getElementById("setAppSubtitle").value,
+        tarifPerM3: Number(document.getElementById("setTarifM3").value) || 0,
+        bebanPerBulan: Number(document.getElementById("setBebanBulan").value) || 0,
+        catatanUmum: document.getElementById("setCatatanUmum").value
+      };
+      appState.publicInfo = { ...appState.publicInfo, ...payload };
+      saveLocalStateCache(appState);
+      renderAll();
+      setLoading(true);
+      showToast("Menyimpan informasi umum...");
+
+      callServerApi("savePublicInfo", { password: adminSecret, payload })
+        .then(res => {
+          appState = res;
+          saveLocalStateCache(appState);
+          renderAll();
+          setLoading(false);
+          showToast("Informasi umum berhasil disimpan & diperbarui");
+        })
+        .catch(err => {
+          setLoading(false);
+          showToast(err.message);
+        });
+    }
+
+    function submitChangePassword(e) {
+      e.preventDefault();
+      const oldPass = document.getElementById("oldPassInput").value;
+      const newPass = document.getElementById("newPassInput").value;
+      const confirmPass = document.getElementById("confirmPassInput").value;
+
+      if (newPass !== confirmPass) {
+        showToast("Konfirmasi sandi baru tidak cocok");
+        return;
+      }
+
+      setLoading(true);
+      callServerApi("changeAdminPassword", { currentPassword: oldPass, newPassword: newPass })
+        .then(res => {
+          setLoading(false);
+          if (res && res.success) {
+            adminSecret = newPass.trim();
+            document.getElementById("oldPassInput").value = "";
+            document.getElementById("newPassInput").value = "";
+            document.getElementById("confirmPassInput").value = "";
+            showToast(res.message || "Sandi admin diperbarui");
+          }
+        })
+        .catch(err => {
+          setLoading(false);
+          showToast(err.message);
+        });
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
